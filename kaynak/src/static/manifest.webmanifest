@@ -1,0 +1,20 @@
+{
+  "name": "Hamamcan'ın Sayı Macerası",
+  "short_name": "Hamamcan",
+  "description": "4. sınıf matematik macera oyunu",
+  "lang": "tr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#8fdcff",
+  "theme_color": "#2a9df4",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
