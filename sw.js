@@ -1,7 +1,7 @@
 /* Hamamcan çevrimdışı çalışma dosyası.
    İnternet varsa her zaman en yeni dosyalar alınır (güncellemeler kendiliğinden gelir),
    internet yoksa son kaydedilen kopya açılır. */
-const CACHE = 'hamamcan-v2';
+const CACHE = 'hamamcan-v3';
 const FILES = ['./', './index.html', './icerik.js', './bulut-ayar.js', './manifest.webmanifest',
   './ikon-192.png', './ikon-512.png', './ikon-180.png', './ikon-maskable-512.png', './favicon.png'];
 self.addEventListener('install', e => {

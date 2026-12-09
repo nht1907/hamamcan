@@ -136,6 +136,28 @@ button:focus-visible,input:focus-visible{outline:4px solid #1d2b4f;outline-offse
 .box input{font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:3px solid #9cc6dc;width:100%;max-width:200px;-webkit-user-select:text;user-select:text}
 .note{font-size:14px;opacity:.85}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* ödül, duraklar */
+.odul{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 5px 0 #f0b9b9;border:3px solid #ff8f8f;text-align:left;max-width:520px;margin:8px auto 0;font-size:16px;line-height:1.3}
+.odul.ok{border-color:var(--ok);box-shadow:0 5px 0 #9fd9b5}
+.odul small{display:block;font-weight:800;color:#c94848;margin-top:2px}
+#mOdul .odul{margin:0 0 18px;max-width:none}
+.gift{width:52px;height:52px;flex:none}.gift.big{width:110px;height:110px;display:block;margin:0 auto;animation:bob 2.4s ease-in-out infinite}
+.durak{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#fffdf7;border:3px dashed #2a9df4;border-radius:22px;padding:10px 14px;width:calc(100% - 40px);margin:0 auto;position:relative;z-index:1}
+.durak.lock{opacity:.6;border-color:#9aa7b3}
+.durak small{display:block;font-size:13px;font-weight:700;opacity:.75}.durak b{display:block;font-size:18px;line-height:1.2}
+.dico{width:52px;height:52px;border-radius:16px;background:#d9f6ff;display:grid;place-items:center}.dico svg{width:38px;height:38px}
+.dst{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;background:#fff2c2;border-radius:10px;padding:2px 8px}.dst.ok{background:#d8f7e3;color:#158040}
+#durak{gap:12px}
+.okuma{background:var(--card);border-radius:24px;padding:18px 20px;box-shadow:0 6px 0 #9cc6dc;font-size:19px;line-height:1.6;-webkit-user-select:text;user-select:text}
+.okuma h2{margin:0 0 6px;font-size:26px;line-height:1.15}.okuma p{margin:10px 0;max-width:62ch}
+.opts.one{grid-template-columns:1fr}
+.card.ok2{background:#e4ffef;text-align:left}.card.gorev{text-align:left}.card h2{margin:0 0 6px;font-size:22px}.card ol{margin:6px 0 0;padding-left:22px;display:grid;gap:6px;font-size:17px}
+.gform{text-align:left;display:grid;gap:12px}
+.gl{display:grid;gap:6px;font-weight:800;font-size:16px}
+.gl textarea,.gl input,.inp input{font:inherit;font-size:17px;font-weight:600;padding:10px 12px;border-radius:12px;border:3px solid #9cc6dc;width:100%;background:#fff;-webkit-user-select:text;user-select:text}
+.inp{display:flex;gap:8px;align-items:center}.inp input{max-width:220px}.inp em{font-style:normal;font-weight:700}
+.sec{display:flex;flex-wrap:wrap;gap:8px}.sec button{min-height:44px;padding:6px 12px;border-radius:14px;background:#fff;font-weight:700;font-size:15px;box-shadow:0 3px 0 #9cc6dc}.sec button.on{background:var(--ink);color:#fff}
+.vtab{margin:10px auto 0;border-collapse:collapse;font-size:17px;min-width:220px;width:auto}.vtab th,.vtab td{border:2px solid #b9c7d4;padding:5px 12px;text-align:center}.vtab th{background:#eef8ff}
 /* ebeveyn paneli */
 .vlink{background:none;font-size:15px;font-weight:700;color:#1a6fb0;text-decoration:underline;min-height:44px;padding:8px 14px;margin-top:6px}
 #veli{gap:0}
@@ -178,6 +200,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:32px}
   <h1 class="logo">Hamamcan'ın<br>Sayı Macerası<small>4. sınıf matematik serüveni</small></h1>
   <div class="island"><div class="hero" id="heroBig"></div></div>
   <div class="pill" id="hello">Merhaba Demir!</div>
+  <div id="hOdul" class="hodul"></div>
   <div class="homebtns">
     <button class="btn" id="bPlay">Maceraya başla</button>
     <button class="btn b2" id="bSet">Ayarlar</button>
@@ -195,6 +218,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:32px}
 <section id="map" class="scr">
   <div class="top"><button class="ic" id="mBack" aria-label="Ana sayfa">⌂</button><div class="sp"></div><span class="pill"><span class="st">★</span> <span id="mStars">0</span> / <span id="mMax">63</span></span><span class="pill" id="mScore">0 puan</span></div>
   <div class="mapHead"><div id="compass"></div><div><h2>Sayı Pusulası</h2><p id="mInfo"></p><div class="ward" id="ward"></div></div></div>
+  <div id="mOdul"></div>
   <div class="worlds" id="worlds"></div>
 </section>
 
@@ -215,6 +239,11 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:32px}
   <div class="chr" id="rChr" style="width:150px"></div>
   <p id="rP" style="font-size:19px;margin:0;max-width:460px"></p>
   <div class="resbtns" id="rBtns"></div>
+</section>
+
+<section id="durak" class="scr">
+  <div class="top"><button class="ic" id="dzBack" aria-label="Haritaya dön">✕</button></div>
+  <div id="dzBody"></div>
 </section>
 
 <section id="veli" class="scr">
@@ -347,14 +376,16 @@ const TIP={
  ceks:{k:'Eksik çarpan',f(){const a=R(2,10),b=R(2,10),c=a*b;return NQ(`<span class="big">? × ${b} = ${c}</span>Eksik sayı kaç?`,a,near(a,[1,-1,2,-2]),`${a} × ${b} = ${c} olduğu için eksik sayı ${a}. (${c} ÷ ${b} = ${a})`)}},
  ctab:{k:'Çarpım tablosu',f(){return carp('tab',R(2,10),R(2,10))}},
  c21:{k:'İki basamaklı × bir basamaklı',f(){return carp('iki',R(12,49),R(2,9))}},
- c10:{k:'10 ve 100 ile çarpma',f(){return carp('on',R(2,99),pick([10,100]))}},
+ c10:{k:'10, 100, 1000 ile çarpma',f(L){return carp('on',R(2,99),pick(L>=3?[10,100,1000]:[10,100]))}},
+ c32:{k:'Üç basamaklı × iki basamaklı',f(){return carp('ikiiki',R(101,499),R(11,39))}},
  c22:{k:'İki basamaklı × iki basamaklı',f(){return carp('ikiiki',R(12,39),R(11,25))}},
  c31:{k:'Üç basamaklı × bir basamaklı',f(){return carp('uc',R(101,399),R(2,9))}},
  /* Bölme */
  btab:{k:'Bölme tablosu',f(){const b=R(2,10),q=R(2,10),a=b*q;return NQ(`<span class="big">${a} ÷ ${b} = ?</span>`,q,near(q,[1,-1,2,-2]),`${a} ÷ ${b} = ${q}, çünkü ${q} × ${b} = ${a}.`)}},
  beks:{k:'Eksik bölen',f(){const b=R(2,10),q=R(2,10),a=b*q;return NQ(`<span class="big">${a} ÷ ? = ${q}</span>Eksik sayı kaç?`,b,near(b,[1,-1,2,q-b]),`${a} ÷ ${b} = ${q}, çünkü ${q} × ${b} = ${a}.`)}},
  btam:{k:'Kalansız bölme',f(L){const b=R(2,9),q=R(11,L===3?120:60),a=b*q;return NQ(`<span class="big">${F(a)} ÷ ${b} = ?</span>`,q,near(q,[1,-1,10,-10,2]),`${F(a)} ÷ ${b} = ${q}. Kontrol: ${q} × ${b} = ${F(a)}.`)}},
- b10:{k:'10 ve 100 ile bölme',f(){const b=pick([10,100]),q=R(2,99),a=q*b;return NQ(`<span class="big">${F(a)} ÷ ${b} = ?</span>`,q,[q*10,Math.floor(q/10)||q+10,q+1,q*100],`${b} ile bölerken sağdan ${b===10?'bir':'iki'} sıfır sileriz: ${F(a)} ÷ ${b} = ${q}.`)}},
+ b10:{k:'10, 100, 1000 ile bölme',f(L){const b=pick(L>=3?[10,100,1000]:[10,100]),q=R(2,99),a=q*b;return NQ(`<span class="big">${F(a)} ÷ ${F(b)} = ?</span>`,q,[q*10,Math.floor(q/10)||q+10,q+1,q*100],`${F(b)} ile bölerken sağdan ${SIF[b]} sıfır sileriz: ${F(a)} ÷ ${F(b)} = ${q}.`)}},
+ b2b:{k:'İki basamaklıya bölme',f(L){const b=R(11,L>=3?35:20),q=R(4,L>=3?60:20),a=b*q;return NQ(`<span class="big">${F(a)} ÷ ${b} = ?</span>`,q,near(q,[1,-1,10,-10,2]),`${F(a)} ÷ ${b} = ${q}. Kontrol: ${q} × ${b} = ${F(a)}. İpucu: ${b} sayısını onluğa yuvarlayıp tahmin et, sonra kontrol et.`)}},
  bkal:{k:'Kalanlı bölme',f(){const b=R(3,9),q=R(10,60),rem=R(1,b-1),a=b*q+rem;return NQ(`<span class="big">${a} ÷ ${b}</span>Bu bölmede <b>kalan</b> kaçtır?`,rem,[rem+1,rem-1,b,q%10,0].filter(x=>x<b+1),`${b} × ${q} = ${b*q}. ${a} − ${b*q} = ${rem}. Kalan her zaman bölenden (${b}) küçüktür.`)}},
  bbol:{k:'Kalanlı bölme',f(){const b=R(3,9),q=R(10,60),rem=R(1,b-1),a=b*q+rem;return NQ(`<span class="big">${a} ÷ ${b}</span>Bu bölmede <b>bölüm</b> kaçtır?`,q,near(q,[1,-1,10,rem]),`${b} × ${q} = ${b*q}, kalan ${rem}. Bölüm ${q}.`)}},
  /* Kesirler */
@@ -389,6 +420,30 @@ const TIP={
  alan:{k:'Alan',f(){const w=R(3,7),h=R(2,5),cut=Math.random()<.5,cw=cut?R(1,w-2):0,ch=cut?R(1,h-1):0,ans=w*h-cw*ch;return NQ('Boyalı bölgenin alanı kaç birim karedir?',ans,[ans+1,ans-1,2*(w+h),ans+2],`Boyalı kareleri say: ${cut?`${w} × ${h} = ${w*h}, köşeden eksik ${cw*ch} kare, ${w*h} − ${cw*ch} = ${ans}`:`${w} sıra × ${h} = ${ans}`} birim kare.`,gridV(w,h,cw,ch))}},
  zaman:{k:'Zaman ölçme',f(){const ty=pick([['saat','dakika',60],['dakika','saniye',60],['hafta','gün',7],['yıl','ay',12],['gün','saat',24]]),n=R(2,ty[2]===24?4:6),ans=n*ty[2];return NQ(`${n} ${ty[0]} kaç ${ty[1]}?`,ans,[ans+ty[2],ans-ty[2],n*10,n*100],`1 ${ty[0]} = ${ty[2]} ${ty[1]}. ${n} × ${ty[2]} = ${ans} ${ty[1]}.`)}},
  litre:{k:'Sıvı ölçme',f(){const l=R(1,5),m=R(1,9)*100,ans=l*1000+m;return Math.random()<.5?NQ(`${l} L kaç mL?`,l*1000,[l*100,l*10,l*10000],`1 L = 1.000 mL. ${l} L = ${F(l*1000)} mL.`):NQ(`${l} L ${m} mL kaç mL?`,ans,[l*100+m,l+m,ans+1000,l*1000],`1 L = 1.000 mL. ${F(l*1000)} + ${m} = ${F(ans)} mL.`)}},
+
+ ksay:{k:'Kesirler ve sayı doğrusu',f(){const d=pick([2,3,4,5,6,8,10]),n=R(1,d-1);return FQ('Sayı doğrusunda kırmızı nokta hangi kesri gösteriyor?',`${n}/${d}`,[`${d-n}/${d}`,`${n}/${d+1}`,`${n+1}/${d}`,`${d}/${n}`],`0 ile 1 arası ${d} eş parçaya bölünmüş. Nokta ${n}. çizgide: ${n}/${d}.`,numLine(n,d))}},
+ ucgen:{k:'Üçgenler',f(){const kind=pick(['es','ik','ce']);let a,b,c;if(kind==='es'){a=b=c=R(3,12)}else if(kind==='ik'){a=b=R(4,12);c=R(2,a+a-1);if(c===a)c=a>3?a-1:a+1}else{do{a=R(3,12);b=R(3,12);c=R(3,12)}while(a===b||b===c||a===c||a+b<=c||a+c<=b||b+c<=a)}
+  const nm={es:'Eşkenar üçgen',ik:'İkizkenar üçgen',ce:'Çeşitkenar üçgen'}[kind];return TQ('Kenar uzunluklarına göre bu üçgen hangisidir?',nm,['Eşkenar üçgen','İkizkenar üçgen','Çeşitkenar üçgen'],'Üç kenarı eşitse eşkenar, iki kenarı eşitse ikizkenar, hiçbir kenarı eşit değilse çeşitkenar üçgendir.',triV(kind,a,b,c))}},
+ simetri:{k:'Simetri',f(){if(Math.random()<.6){const S1=['A','H','M','O','T','U','V','W','X','Y'],N1=['F','G','J','L','N','P','R','S','Z'],var_=Math.random()<.6,ans=var_?pick(S1):pick(N1),wr=shuf(var_?N1:S1).slice(0,3);
+   return{text:`Hangi harfin <b>dikey simetri doğrusu ${var_?'vardır':'yoktur'}</b>?`,opts:shuf([{h:`<span style="font-size:34px">${ans}</span>`,ok:true}].concat(wr.map(w=>({h:`<span style="font-size:34px">${w}</span>`,ok:false})))),ex:`Harfi ortadan dikey bir çizgiyle katladığını düşün. İki yarısı üst üste geliyorsa simetri doğrusu vardır. ${ans} harfinde ${var_?'var':'yok'}.`,ans}}
+  const sh=pick([['kare',4],['dikdörtgen',2],['eşkenar üçgen',3]]);return NQ(`Bir <b>${sh[0]}</b> kaç tane simetri doğrusuna sahiptir?`,sh[1],[1,2,3,4,0].filter(x=>x!==sh[1]),`${sh[0][0].toLocaleUpperCase('tr')+sh[0].slice(1)} şeklini ${sh[1]} farklı çizgi boyunca katlayınca iki yarısı tam üst üste gelir.`,sh[0]==='kare'?rectV(6,6,'cm',true):sh[0]==='dikdörtgen'?rectV(9,5):poly(3))}},
+ dogru:{k:'Doğru, ışın, doğru parçası',f(){const k=pick(['dogru','isin','parca']),nm={dogru:'Doğru',isin:'Işın',parca:'Doğru parçası'}[k];return TQ('Şekildeki çizgi hangisidir?',nm,['Doğru','Işın','Doğru parçası'],'Doğru iki yönde sonsuza uzanır (iki ucu oklu). Işın bir noktadan başlar, tek yönde uzanır (tek ok). Doğru parçasının iki ucu da noktadır, ölçülebilir.',lineV(k))}},
+ ton:{k:'Kütle ölçme',f(){const ty=pick(['tkg','kgt','gmg']);if(ty==='tkg'){const t=R(2,9);return NQ(`${t} ton kaç kilogramdır?`,t*1000,[t*100,t*10,t*10000],`1 ton = 1.000 kg. ${t} ton = ${F(t*1000)} kg.`)}
+  if(ty==='kgt'){const t=R(2,9);return NQ(`${F(t*1000)} kilogram kaç tondur?`,t,[t*10,t*100,t+1],`1.000 kg = 1 ton. ${F(t*1000)} kg = ${t} ton.`)}
+  const g=R(2,9);return NQ(`${g} gram kaç miligramdır?`,g*1000,[g*100,g*10,g*10000],`1 g = 1.000 mg. ${g} g = ${F(g*1000)} mg.`)}},
+ /* Veri */
+ vgraf:{k:'Sütun grafiği okuma',f(L){const d=veriSet(L),G=d.items,ty=pick(L===1?['enc','kac','enc','kac']:L===2?['kac','fark','enc','top']:['fark','top','fark','kat']);const vis=barV(d);
+  if(ty==='enc'){const big=Math.random()<.6,ans=G.reduce((a,b)=>(big?b.v>a.v:b.v<a.v)?b:a);if(G.filter(x=>x.v===ans.v).length>1)return TIP.vgraf.f(L);return TQ(`Grafiğe göre en ${big?'çok':'az'} hangisi seçilmiş?`,ans.n,G.map(x=>x.n),`Sütunlara bak: en ${big?'uzun':'kısa'} sütun ${ans.n} (${ans.v}).`,vis)}
+  if(ty==='kac'){const x=pick(G);return NQ(`Grafiğe göre <b>${x.n}</b> kaç ${d.birim}?`,x.v,[x.v+d.st,x.v-d.st,x.v+1],`${x.n} sütununun tepesinden soldaki sayılara bak: ${x.v}.`,vis)}
+  if(ty==='top'){const t=G.reduce((a,b)=>a+b.v,0);return NQ(`Grafiğe göre toplam kaç ${d.birim}?`,t,[t+d.st,t-d.st,t+10],`${G.map(x=>x.v).join(' + ')} = ${t}.`,vis)}
+  const[x,y]=shuf(G).slice(0,2);if(x.v===y.v)return TIP.vgraf.f(L);const a=x.v>y.v?x:y,b=x.v>y.v?y:x;
+  if(ty==='kat'&&a.v%b.v===0&&b.v>0&&a.v!==b.v)return NQ(`${a.n} sayısı ${b.n} sayısının kaç katıdır?`,a.v/b.v,[a.v-b.v,a.v/b.v+1,2],`${a.v} ÷ ${b.v} = ${a.v/b.v}.`,vis);
+  return NQ(`${a.n}, ${abl(b.n)} kaç fazla?`,a.v-b.v,[a.v+b.v,a.v-b.v+d.st,a.v],`${a.v} − ${b.v} = ${a.v-b.v}.`,vis)}},
+ vtablo:{k:'Tablo okuma',f(L){const gun=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'],v=gun.map(()=>R(1,L===1?9:L===2?25:60)*(L===3?2:1)),ty=pick(['top','fark','enc']);const vis=`<table class="vtab"><tr><th>Gün</th><th>Okunan sayfa</th></tr>${gun.map((g,i)=>`<tr><td>${g}</td><td>${v[i]}</td></tr>`).join('')}</table>`;
+  if(ty==='top'){const t=v.reduce((a,b)=>a+b,0);return NQ(`${isim()} bu hafta toplam kaç sayfa okumuş?`,t,[t+10,t-10,t+1],`${v.join(' + ')} = ${t} sayfa.`,vis)}
+  if(ty==='enc'){const m=Math.max(...v);if(v.filter(x=>x===m).length>1)return TIP.vtablo.f(L);return TQ('En çok sayfa hangi gün okunmuş?',gun[v.indexOf(m)],gun,`Tablodaki en büyük sayı ${m}, o gün ${gun[v.indexOf(m)]}.`,vis)}
+  const i=R(0,4);let j=R(0,4);if(i===j)j=(i+1)%5;const a=Math.max(v[i],v[j]),b=Math.min(v[i],v[j]);return NQ(`${gun[i]} ve ${gun[j]} günlerinde okunan sayfa sayılarının farkı kaçtır?`,a-b,[a+b,a-b+1,a],`${a} − ${b} = ${a-b}.`,vis)}},
+ vcetele:{k:'Çetele ve sıklık tablosu',f(){const n=R(3,18);return NQ('Çetelede kaç tane işaret var?',n,[n+1,n-1,n+5,n-5],`Her demet 5'tir. ${Math.floor(n/5)} demet = ${Math.floor(n/5)*5}, artı ${n%5} tek çizgi = ${n}.`,cetV(n))}},
  /* Problemler */
  p1:{k:'Toplama problemi',f(){const a=R(120,480),b=R(110,450);return NQ(`Hamamcan sabah ${a} köpük balonu yaptı, öğleden sonra ${b} balon daha yaptı. Toplam kaç balon yaptı?`,a+b,near(a+b,[10,-10,100,-100]),`Toplam için toplarız: ${a} + ${b} = ${a+b}.`)}},
  p2:{k:'Çıkarma problemi',f(){const a=R(400,950),b=R(120,a-100);return NQ(`Bir kütüphanede ${a} kitap vardı. ${b} kitap ödünç verildi. Kaç kitap kaldı?`,a-b,near(a-b,[10,-10,100,-100]),`Kalanı bulmak için çıkarırız: ${a} − ${b} = ${a-b}.`)}},
@@ -403,12 +458,29 @@ const TIP={
  p11:{k:'Kalanlı bölme problemi',f(){const b=R(3,6),q=R(5,12),r=R(1,b-1),a=b*q+r;return NQ(`${a} öğrenci ${b} kişilik sıralara oturacak. Hepsinin oturması için en az kaç sıra gerekir?`,q+1,[q,q+2,r,a-b],`${a} ÷ ${b} = ${q}, kalan ${r}. Artan ${r} öğrenci için bir sıra daha gerekir: ${q} + 1 = ${q+1}.`)}}
 };
 const RG=[[100,899],[1000,8999],[10000,59999]];
+function numLine(n,d){const x0=20,x1=300,w=(x1-x0)/d;let s=`<line x1="${x0}" y1="40" x2="${x1}" y2="40" stroke="#1d2b4f" stroke-width="3"/>`;for(let i=0;i<=d;i++){const x=x0+i*w;s+=`<line x1="${x}" y1="${i%d===0?28:32}" x2="${x}" y2="${i%d===0?52:48}" stroke="#1d2b4f" stroke-width="${i%d===0?3:2}"/>`}
+ s+=`<text x="${x0}" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">0</text><text x="${x1}" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">1</text><circle cx="${x0+n*w}" cy="40" r="8" fill="#e8474b" stroke="#fff" stroke-width="2"/>`;return `<svg class="vis w" viewBox="0 0 320 84">${s}</svg>`}
+function triV(kind,a,b,c){const P=kind==='es'?[[110,18],[30,150],[190,150]]:kind==='ik'?[[110,14],[50,150],[170,150]]:[[70,22],[20,150],[205,150]];const L=[[P[0],P[1],a],[P[0],P[2],b],[P[1],P[2],c]];
+ const t=L.map(([p,q,v])=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,cx=(P[0][0]+P[1][0]+P[2][0])/3,cy=(P[0][1]+P[1][1]+P[2][1])/3,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy)||1;return `<text x="${(mx+dx/l*22).toFixed(0)}" y="${(my+dy/l*22+6).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">${v} cm</text>`}).join('');
+ return `<svg class="vis w" viewBox="-30 -10 280 190"><polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#ffe3a1" stroke="#1d2b4f" stroke-width="3.5" stroke-linejoin="round"/>${t}</svg>`}
+function lineV(k){const ar=(x,dir)=>`<path d="M${x} 40 l${-14*dir} -9 M${x} 40 l${-14*dir} 9" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round" fill="none"/>`,pt=(x,l)=>`<circle cx="${x}" cy="40" r="7" fill="#e8474b"/><text x="${x}" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">${l}</text>`;
+ const x0=k==='dogru'?14:60,x1=k==='parca'?260:306;let s=`<line x1="${x0}" y1="40" x2="${x1}" y2="40" stroke="#1d2b4f" stroke-width="4"/>`;
+ if(k==='dogru')s+=ar(x0,-1)+ar(x1,1)+pt(110,'A')+pt(220,'B');else if(k==='isin')s+=pt(60,'A')+pt(190,'B')+ar(x1,1);else s+=pt(60,'A')+pt(260,'B');return `<svg class="vis w" viewBox="0 0 320 84">${s}</svg>`}
+const VERI=[['En sevilen meyve','kişi',['Elma','Muz','Çilek','Kiraz']],['Sınıfın evcil hayvanları','öğrenci',['Kedi','Köpek','Kuş','Balık']],['Hamamcan\'ın köpükleri','köpük',['Mavi','Pembe','Sarı','Yeşil']],['En sevilen spor','kişi',['Futbol','Basketbol','Yüzme','Voleybol']]];
+function veriSet(L){const[b,birim,ns]=pick(VERI),st=L===1?1:L===2?2:5,mx=L===1?8:8;return{baslik:b,birim,st,items:ns.map(n=>({n,v:R(1,mx)*st}))}}
+function barV(d){const W=300,H=190,l=38,t=26,bw=40,mx=Math.max(...d.items.map(x=>x.v)),top=Math.ceil((mx+d.st)/d.st)*d.st,sc=(H-t-34)/top,y0=H-34;let s=`<text x="${W/2}" y="16" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2b4f">${d.baslik}</text>`;
+ const lab=top/d.st>10?2:1;for(let v=0;v<=top;v+=d.st){const y=y0-v*sc;s+=`<line x1="${l}" y1="${y.toFixed(1)}" x2="${W-6}" y2="${y.toFixed(1)}" stroke="#d5e2ec" stroke-width="1"/>`;if((v/d.st)%lab===0)s+=`<text x="${l-6}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="#1d2b4f">${v}</text>`}
+ const gap=(W-l-10-bw*d.items.length)/(d.items.length+1);d.items.forEach((x,i)=>{const X=l+gap+(bw+gap)*i,h=x.v*sc;s+=`<rect x="${X.toFixed(1)}" y="${(y0-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4" fill="#2a9df4"/><text x="${(X+bw/2).toFixed(1)}" y="${y0+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2b4f">${x.n}</text>`});
+ s+=`<line x1="${l}" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="#1d2b4f" stroke-width="2"/><line x1="${l}" y1="${t-4}" x2="${l}" y2="${y0}" stroke="#1d2b4f" stroke-width="2"/>`;return `<svg class="vis w" viewBox="0 0 ${W} ${H}">${s}</svg>`}
+const abl=n=>{const v=(n.toLocaleLowerCase('tr').match(/[aeıioöuü]/g)||['e']).pop(),bk='aıou'.includes(v),hard=/[fstkçşhp]$/i.test(n);return n+"'"+(hard?'t':'d')+(bk?'an':'en')};
+function cetV(n){let s='',x=12;for(let g=0;g<Math.ceil(n/5);g++){const k=Math.min(5,n-g*5);for(let i=0;i<Math.min(k,4);i++)s+=`<line x1="${x+i*11}" y1="14" x2="${x+i*11}" y2="62" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round"/>`;if(k===5)s+=`<line x1="${x-6}" y1="52" x2="${x+40}" y2="22" stroke="#e8474b" stroke-width="4" stroke-linecap="round"/>`;x+=62}return `<svg class="vis w" viewBox="0 0 ${Math.max(x,120)} 76">${s}</svg>`}
 function carp(t,a,b){const ans=a*b;let ex;
  if(t==='tab')ex=`Çarpım tablosu: ${a} × ${b} = ${ans}. ${b} tane ${a} topla: ${Array(b).fill(a).join('+')} = ${ans}`;
- else if(t==='on')ex=`${b} ile çarparken sayının sağına ${b===10?'bir':'iki'} sıfır ekleriz: ${a} × ${b} = ${F(ans)}.`;
+ else if(t==='on')ex=`${F(b)} ile çarparken sayının sağına ${SIF[b]} sıfır ekleriz: ${a} × ${F(b)} = ${F(ans)}.`;
  else if(t==='ikiiki'){const tt=Math.floor(b/10)*10,o=b%10;ex=`${a} × ${b} = ${a} × ${tt} + ${a} × ${o} = ${F(a*tt)} + ${F(a*o)} = ${F(ans)}`}
  else{const s=String(a);const parts=s.split('').map((c,i)=>+c*10**(s.length-1-i)).filter(x=>x);ex=parts.length<2?`${a} × ${b} = ${F(ans)}. İpucu: önce ${a/10} × ${b} = ${a/10*b}, sonra sağına bir sıfır ekle.`:`${F(a)} × ${b} = ${parts.map(p=>`${p} × ${b}`).join(' + ')} = ${parts.map(p=>F(p*b)).join(' + ')} = ${F(ans)}`}
- return NQ(`<span class="big">${F(a)} × ${b} = ?</span>`,ans,near(ans,[a,-a,b,-b,10,-10]),ex)}
+ return NQ(`<span class="big">${F(a)} × ${F(b)} = ?</span>`,ans,near(ans,[a,-a,b,-b,10,-10]),ex)}
+const SIF={10:'bir',100:'iki',1000:'üç'};
 const ADLAR=['Demir','Elif','Mert','Zeynep','Can','Ayşe','Ali'];
 const isim=()=>{const a=pick(ADLAR);return a==='Demir'?nm():a};
 /* elle yazılmış soru (icerik.js > sabitSorular) */
@@ -459,7 +531,7 @@ const wOpen=w=>S.unlockAll||w===0||(S.stars[sk(w-1,1)]||0)>0;
 const lOpen=(w,l)=>wOpen(w)&&(S.unlockAll||l===1||(S.stars[sk(w,l-1)]||0)>0);
 const wDone=w=>W[w].lv.every((_,i)=>(S.stars[sk(w,i+1)]||0)>0);
 
-function home(){$('#heroBig').innerHTML=hc('happy');$('#hello').textContent=`Merhaba ${S.name||'Demir'}! ★ ${totalStars()} yıldız`;$('#bInst').hidden=!DP;scr('home')}
+function home(){$('#heroBig').innerHTML=hc('happy');$('#hello').textContent=`Merhaba ${S.name||'Demir'}! ★ ${totalStars()} yıldız`+(rozet()?` · ${rozet()} rozet`:'');$('#hOdul').innerHTML=odulBanner();$('#bInst').hidden=!DP;scr('home')}
 
 let ST={list:[],i:0,done:null};
 function story(list,done){if(!list.length)return done();ST={list,i:0,done};drawStory();scr('story')}
@@ -468,13 +540,14 @@ $('#stNext').onclick=()=>{snd('ok');if(ST.i<ST.list.length-1){ST.i++;drawStory()
 
 function compass(){const n=W.length;let s='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,r=48,c=55;s+=`<path d="M${c},${c}L${(c+r*Math.cos(a0)).toFixed(1)},${(c+r*Math.sin(a0)).toFixed(1)}A${r},${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(1)},${(c+r*Math.sin(a1)).toFixed(1)}Z" fill="${wDone(i)?W[i].c:'#e6edf2'}" stroke="#fff" stroke-width="3"/>`}
  return `<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="53" fill="#fff" stroke="#c99400" stroke-width="4"/>${s}<path d="M55 18 L62 55 L55 92 L48 55Z" fill="#1d2b4f"/><path d="M55 18 L62 55 L48 55Z" fill="#e8474b"/><circle cx="55" cy="55" r="6" fill="#ffc83d" stroke="#1d2b4f" stroke-width="2"/></svg>`}
-function map(){const ts=totalStars(),pieces=W.filter((_,i)=>wDone(i)).length;$('#mStars').textContent=ts;$('#mMax').textContent=MAXSTARS();$('#mScore').textContent=F(S.score)+' puan';$('#compass').innerHTML=compass();
+function map(){odulKontrol();const ts=totalStars(),pieces=W.filter((_,i)=>wDone(i)).length;$('#mStars').textContent=ts;$('#mMax').textContent=MAXSTARS();$('#mScore').textContent=F(S.score)+' puan';$('#compass').innerHTML=compass();
  $('#mInfo').textContent=pieces===W.length?'Pusula tamamlandı! Şimdi 3 yıldız avı!':`${pieces} / ${W.length} parça bulundu. Bir bölgenin bütün bölümlerini geçince parça senin!`;
  $('#ward').innerHTML=ACCS.map(([k,l,need])=>`<button data-acc="${k}" class="${S.acc===k?'on':''}" ${ts<need?'disabled':''}>${l}${ts<need?` (${need}★)`:''}</button>`).join('');
- $('#worlds').innerHTML=W.map((w,i)=>{const op=wOpen(i);return `<div class="world ${op?'':'lock'}" style="--c:${w.c}">${wDone(i)?'<span class="piece">Parça ✓</span>':''}<div class="wico">${w.icon}</div><div><h3>${i+1}. ${w.name}</h3><div class="tp">${w.topic}</div><div class="lvls">${w.lv.map((_,j)=>{const l=j+1,st=S.stars[sk(i,l)]||0,o=lOpen(i,l);return `<button class="lv" data-w="${i}" data-l="${l}" ${o?'':'disabled'} aria-label="Bölüm ${l}">${o?l:'🔒'}<small>${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`}).join('')}</div></div></div>`}).join('');
+ $('#worlds').innerHTML=W.map((w,i)=>{const op=wOpen(i);return `<div class="world ${op?'':'lock'}" style="--c:${w.c}">${wDone(i)?'<span class="piece">Parça ✓</span>':''}<div class="wico">${w.icon}</div><div><h3>${i+1}. ${w.name}</h3><div class="tp">${w.topic}</div><div class="lvls">${w.lv.map((_,j)=>{const l=j+1,st=S.stars[sk(i,l)]||0,o=lOpen(i,l);return `<button class="lv" data-w="${i}" data-l="${l}" ${o?'':'disabled'} aria-label="Bölüm ${l}">${o?l:'🔒'}<small>${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`}).join('')}</div></div></div>`+DUR.filter(d=>d.sonra===i).map(durakKart).join('')}).join('');
+ $('#mOdul').innerHTML=odulBanner();
  scr('map')}
 $('#ward').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.acc=b.dataset.acc;save();snd('ok');map()};
-$('#worlds').onclick=e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;const w=+b.dataset.w,l=+b.dataset.l;snd('ok');
+$('#worlds').onclick=e=>{const dk=e.target.closest('.durak');if(dk&&!dk.disabled)return durakAc(dk.dataset.d);const b=e.target.closest('.lv');if(!b||b.disabled)return;const w=+b.dataset.w,l=+b.dataset.l;snd('ok');
  if(!S.seen.w[w]){S.seen.w[w]=1;save();dialog(`<div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center"><div class="chr">${hc('wow')}</div><div><h2>${W[w].name}</h2><p>${tpl(W[w].intro)}</p></div></div><div class="homebtns"><button class="btn" id="dGo">Başla!</button></div>`);$('#dGo').onclick=()=>{closeDlg();startLevel(w,l)}}
  else startLevel(w,l)};
 
@@ -517,7 +590,7 @@ function finish(){const pass=P.hearts>0,stars=pass?Math.max(1,3-P.wrong):0,key=s
  $('#rP').innerHTML=!pass?`<b>Hamamcan:</b> “Üzülme ${nm()}! Hamamböcekleri asla pes etmez. Bir daha deneyelim!”`:`${P.score} puan kazandın.`+(newPiece?` <b>Bir pusula parçası buldun!</b><br><b>Hamamcan:</b> ${tpl(W[P.w].done)}`:stars===3?' <b>Hamamcan:</b> “Üç yıldız! Antenlerim gururdan dimdik!”':'')+(stars<3?' 3 yıldız için tekrar deneyebilirsin.':'');
  const hasNext=pass&&P.l<NL(P.w);
  $('#rBtns').innerHTML=`<button class="btn b2" id="rMap">Harita</button><button class="btn ${hasNext?'b2':''}" id="rAgain">Tekrar oyna</button>${hasNext?'<button class="btn" id="rNext">Sonraki bölüm</button>':''}`;
- $('#rMap').onclick=()=>{if(allNow&&!allBefore&&!S.seen.end){S.seen.end=true;save();story(ENDING(),map)}else map()};
+ $('#rMap').onclick=()=>{const yeni=odulKontrol();if(allNow&&!allBefore&&!S.seen.end){S.seen.end=true;save();story(ENDING(),()=>odulEkrani(map))}else if(yeni)odulEkrani(map);else map()};
  $('#rAgain').onclick=()=>startLevel(P.w,P.l);
  if(hasNext)$('#rNext').onclick=()=>startLevel(P.w,P.l+1);
  snd(pass?'win':'no');scr('res')}
@@ -570,18 +643,21 @@ async function bulutGonder(keep){if(!bulutVar()||!B.aile||syncing||!navigator.on
   K.c.filter(r=>r.t>B.cSon).forEach(r=>{const v=Object.assign({},r);if(v.q)v.q=anon(v.q);rows.push({tur:'c',anahtar:dev+'-'+r.t,veri:v})});
   K.o.filter(o=>o.son>B.oSon-60000).forEach(o=>rows.push({tur:'o',anahtar:dev+'-'+o.id,veri:o}));
   Object.keys(GUN).filter(g=>!B.son||g>=dkey(B.son-3*864e5)).forEach(g=>rows.push({tur:'g',anahtar:dev+'-'+g,veri:{g,sn:GUN[g]}}));
-  rows.push({tur:'i',anahtar:dev,veri:{stars:S.stars,score:S.score,surum:CON.surum||'',t:Date.now()}});
+  rows.push({tur:'i',anahtar:dev,veri:{stars:S.stars,score:S.score,surum:CON.surum||'',t:Date.now(),odul:GV._odul||null}});
+  Object.keys(GV).filter(k=>k[0]!=='_'&&(GV[k].t||0)>B.oSon-60000).forEach(k=>{const v=Object.assign({},GV[k]);if(v.cevap)v.cevap=v.cevap.map(anon);rows.push({tur:'i',anahtar:dev+'-g-'+k,veri:Object.assign(v,{id:k})})});
+  if(VA.t&&VA.t>(B.vPush||0))rows.push({tur:'i',anahtar:'veli',veri:VA});
   const maxC=K.c.reduce((m,r)=>Math.max(m,r.t),B.cSon),now=Date.now();
   for(let i=0;i<rows.length;i+=400)await rpc('hc_yaz',{p_aile:B.aile,p_satirlar:rows.slice(i,i+400)},keep);
-  B.cSon=maxC;B.oSon=now;B.son=now;B.hata=''}
+  B.cSon=maxC;B.oSon=now;B.son=now;B.hata='';if(VA.t)B.vPush=VA.t;
+  const gel=await rpc('hc_oku',{p_aile:B.aile,p_sonra:B.vSon||'1970-01-01T00:00:00Z'});gel.forEach(x=>{if(x.guncel>(B.vSon||''))B.vSon=x.guncel;if(x.tur==='i'&&x.anahtar==='veli'&&x.veri&&(x.veri.t||0)>VA.t){VA=vNorm(x.veri);saveV();B.vPush=VA.t}})}
  catch(e){B.hata=String(e.message||e).slice(0,140)}
  finally{saveB();syncing=false}}
 async function bulutCek(){if(!bulutVar()||!IZ.aile)return;let n=0;
  for(let g=0;g<40;g++){const r=await rpc('hc_oku',{p_aile:IZ.aile,p_sonra:IZ.son});r.forEach(x=>{IZ.rows[x.tur+'|'+x.anahtar]=x.veri;if(x.guncel>IZ.son)IZ.son=x.guncel});n+=r.length;if(r.length<5000)break}
  IZ.cekildi=Date.now();saveIZ();return n}
-function bulutVeri(){const c=[],o=[],gun={};let ilr={stars:{},score:0,t:0};
- for(const[k,v]of Object.entries(IZ.rows)){const t=k.split('|')[0];if(t==='c')c.push(v);else if(t==='o')o.push(v);else if(t==='g')gun[v.g]=(gun[v.g]||0)+v.sn;else if(t==='i'){for(const[s,n]of Object.entries(v.stars||{}))ilr.stars[s]=Math.max(ilr.stars[s]||0,n);ilr.score=Math.max(ilr.score,v.score||0);ilr.t=Math.max(ilr.t,v.t||0)}}
- c.sort((a,b)=>a.t-b.t);o.sort((a,b)=>a.bas-b.bas);return{c,o,gun,ilr}}
+function bulutVeri(){const c=[],o=[],gun={},G={};let ilr={stars:{},score:0,t:0},V=vDef();
+ for(const[k,v]of Object.entries(IZ.rows)){const[t,an]=k.split('|');if(t==='c')c.push(v);else if(t==='o')o.push(v);else if(t==='g')gun[v.g]=(gun[v.g]||0)+v.sn;else if(t==='i'&&an==='veli')V=vNorm(v);else if(t==='i'&&an.includes('-g-')){if(!G[v.id]||(v.t||0)>(G[v.id].t||0))G[v.id]=v}else if(t==='i'){if(v.odul&&v.odul.kazandi&&!(G._odul&&G._odul.kazandi<=v.odul.kazandi))G._odul=v.odul;for(const[s,n]of Object.entries(v.stars||{}))ilr.stars[s]=Math.max(ilr.stars[s]||0,n);ilr.score=Math.max(ilr.score,v.score||0);ilr.t=Math.max(ilr.t,v.t||0)}}
+ c.sort((a,b)=>a.t-b.t);o.sort((a,b)=>a.bas-b.bas);return{c,o,gun,ilr,G,V}}
 if(bulutVar()){addEventListener('online',()=>bulutGonder());setInterval(()=>bulutGonder(),120000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bulutGonder(true)});setTimeout(()=>bulutGonder(),3000)}
 
 /* ---------- ebeveyn paneli ---------- */
@@ -603,8 +679,8 @@ const sure=sn=>{sn=Math.round(sn);if(sn<60)return sn+' sn';const d=Math.round(sn
 const tarih=t=>{const d=new Date(t);return `${d.getDate()}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const kisa=t=>{const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 const gunAd=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'short'})};
-const wAd=w=>W[w]?W[w].name:`${w+1}. bölge`;
-function veriAl(){if(VP.kay==='bulut'&&IZ.aile){const v=bulutVeri();return{c:v.c,o:v.o,gun:v.gun,stars:v.ilr.stars,score:v.ilr.score,kaynak:'bulut'}}return{c:K.c,o:K.o,gun:GUN,stars:S.stars,score:S.score,kaynak:'yerel'}}
+const wAd=w=>w<0?'Okuma durağı':W[w]?W[w].name:`${w+1}. bölge`;
+function veriAl(){if(VP.kay==='bulut'&&IZ.aile){const v=bulutVeri();return{c:v.c,o:v.o,gun:v.gun,stars:v.ilr.stars,score:v.ilr.score,G:v.G,V:v.V,kaynak:'bulut'}}return{c:K.c,o:K.o,gun:GUN,stars:S.stars,score:S.score,G:GV,V:VA,kaynak:'yerel'}}
 function analiz(D,ara){const sinir=ara?Date.now()-ara*864e5:0,c=D.c.filter(r=>r.t>=sinir),o=D.o.filter(x=>x.bas>=sinir);
  const kz={};c.forEach(r=>{const k=r.k;const z=kz[k]||(kz[k]={k,n:0,d:0,ms:0,w:{}});z.n++;z.d+=r.ok;z.ms+=r.ms;z.w[sk(r.w,r.l)]=(z.w[sk(r.w,r.l)]||0)+(r.ok?0:1)});
  const konular=Object.values(kz).map(z=>Object.assign(z,{p:z.d/z.n,ort:z.ms/z.n/1000})).sort((a,b)=>a.p-b.p||b.n-a.n);
@@ -630,8 +706,10 @@ function veli(){const D=veriAl(),A=analiz(D,VP.ara),bulutAc=bulutVar()&&IZ.aile;
   <div class="days">${A.gunler.map(g=>{const s=D.gun[g]||0,h=Math.round(s/maxG*100),lab=g===A.bug||s===maxG&&s>0;return `<div class="day" title="${gunAd(g)}: ${sure(s)}, ${A.qd[g]||0} soru"><span class="dv">${lab&&s?sure(s):''}</span><i style="height:${Math.max(h,s?4:0)}%"></i><small>${+g.slice(8)}</small></div>`}).join('')}</div>
   <p class="note">Çubuğun üstüne dokunun ya da gelin: gün, süre ve soru sayısı.</p></div>
  <div class="vcard"><h3>Zayıf konular</h3>${oneri?`<ul class="tips">${oneri}</ul>`:`<p class="note">${A.top<10?'Değerlendirme için biraz daha soru çözülmeli.':'Şu an %70\'in altında kalan konu yok. Harika!'}</p>`}</div>
+ ${odulKart(D)}
+ ${gorevKart(D)}
  <div class="vcard"><h3>Konu bazında başarı</h3>${A.konular.length?`<div class="topics">${A.konular.map(z=>{const p=Math.round(z.p*100),cls=z.n>=5&&z.p<.7?'low':p>=85?'hi':'';return `<div class="tr"><span class="tk">${esc(z.k)}${cls==='low'?' <em>zayıf</em>':''}</span><span class="tb"><i class="${cls}" style="width:${p}%"></i></span><span class="tv">%${p}</span><span class="tn">${z.d}/${z.n} · ${z.ort.toFixed(0)} sn</span></div>`}).join('')}</div><p class="note">Yüzde: doğru oranı. Sağda: doğru/toplam soru ve soru başına ortalama süre.</p>`:'<p class="note">Bu aralıkta çözülmüş soru yok.</p>'}</div>
- <div class="vcard"><h3>Son oturumlar</h3>${sesler.length?`<div class="scroll"><table><thead><tr><th>Tarih</th><th>Bölüm</th><th>Doğru</th><th>Yıldız</th><th>Süre</th><th>Durum</th></tr></thead><tbody>${sesler.map(o=>`<tr><td>${tarih(o.bas)}</td><td>${esc(wAd(o.w))} ${o.l}</td><td class="n">${o.d}/${o.n}</td><td>${'★'.repeat(o.yildiz||0)||'–'}</td><td class="n">${sure((o.son-o.bas)/1000)}</td><td>${durumAd[o.durum]||''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz oturum yok.</p>'}</div>
+ <div class="vcard"><h3>Son oturumlar</h3>${sesler.length?`<div class="scroll"><table><thead><tr><th>Tarih</th><th>Bölüm</th><th>Doğru</th><th>Yıldız</th><th>Süre</th><th>Durum</th></tr></thead><tbody>${sesler.map(o=>`<tr><td>${tarih(o.bas)}</td><td>${esc(wAd(o.w))} ${o.l||''}</td><td class="n">${o.d}/${o.n}</td><td>${'★'.repeat(o.yildiz||0)||'–'}</td><td class="n">${sure((o.son-o.bas)/1000)}</td><td>${durumAd[o.durum]||''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz oturum yok.</p>'}</div>
  <div class="vcard"><h3>Son yanlışlar</h3>${yanl.length?`<ul class="wrongs">${yanl.map(r=>`<li><div>${esc(r.q)}</div><small>Verdiği: <b class="bad">${esc(r.v||'?')}</b> · Doğrusu: <b>${esc(r.d||'?')}</b> · ${esc(r.k)} · ${tarih(r.t)}</small></li>`).join('')}</ul>`:'<p class="note">Bu aralıkta yanlış yok.</p>'}</div>
  <div class="vcard"><h3>Dışa aktar ve paylaş</h3>
   <p class="note">CSV dosyası Excel ya da Google E-Tablolar ile açılır. JSON dosyası tam yedektir, başka cihaza "Yedeği geri yükle" ile taşınabilir.</p>
@@ -646,6 +724,25 @@ function veli(){const D=veriAl(),A=analiz(D,VP.ara),bulutAc=bulutVar()&&IZ.aile;
   ${K.ev.length?`<details><summary>Olaylar (${K.ev.length})</summary><ul class="note">${K.ev.slice(-20).reverse().map(e=>`<li>${tarih(e.t)}: ${esc(e.e)}</li>`).join('')}</ul></details>`:''}
   <p class="note">Sürüm ${esc(CON.surum||'')} · ${F(K.c.length)} soru kaydı${kayitHata?' · <b>Uyarı: cihaz hafızası dolu, kayıt yazılamadı</b>':''}</p></div>`;
  vBind(D,A);scr('veli')}
+function odulKart(D){const o=D.V.odul,kz=D.G._odul&&D.G._odul.kazandi,n=W.filter((_,i)=>(D.stars[sk(i,1)]||0)>0&&W[i].lv.every((_,j)=>(D.stars[sk(i,j+1)]||0)>0)).length;
+ return `<div class="vcard"><h3>Aile ödülü</h3>
+ <div class="row"><div><b>Ödül gösterilsin</b><div class="note">Ana sayfada hedef olarak, oyun bitince kutlama ekranında görünür.</div></div><button class="sw ${o.acik?'on':''}" id="oAcik" aria-label="Ödül açık"></button></div>
+ <label class="gl"><span>Hedef yazısı (ana sayfada)</span><textarea id="oHedef" rows="2" maxlength="160">${esc(o.hedef)}</textarea></label>
+ <label class="gl"><span>Kazanınca çıkan yazı ({ad} = oyuncunun adı)</span><textarea id="oKaz" rows="3" maxlength="200">${esc(o.kazandi)}</textarea></label>
+ <div class="vbtns"><button class="btn sm b3" id="oKaydet">Kaydet</button></div>
+ <p><b>Durum:</b> ${kz?`Kazanıldı (${tarih(kz)})${o.verildi?`, ödül verildi (${tarih(o.verildi)})`:''}`:`Henüz kazanılmadı. Tamamlanan bölge: ${n} / ${W.length}`}</p>
+ ${kz&&!o.verildi?'<div class="vbtns"><button class="btn sm" id="oVer">Ödülü verdim</button></div>':''}
+ <p class="note" id="oMsg"></p></div>`}
+function gorevKart(D){const L=Object.entries(D.G).filter(([k])=>k[0]!=='_').sort((a,b)=>(b[1].t||0)-(a[1].t||0));const k=D.V.kitap;
+ return `<div class="vcard"><h3>Okuma ve araştırma görevleri</h3>
+ ${L.length?`<ul class="wrongs">${L.map(([id,g])=>{const du=g.durum==='onay'&&D.V.onay[id]?'onaylandi':g.durum;return `<li><div><b>${esc(g.baslik||id)}</b> · ${g.tur==='okuma'?'Okuma':g.tur==='kitap'?'Kitap':'Araştırma'} · ${tarih(g.t)}</div>
+  ${g.tur==='okuma'?`<small>Anlama soruları: ${g.dogru}/${g.toplam} doğru</small>`:`<small>${(g.cevap||[]).map((c,i)=>`${esc(((g.etiket||[])[i]||'').replace(/[?.:]\s*$/,''))}: <b>${esc(c)}</b>`).join('<br>')}</small>`}
+  ${du==='onay'?`<div class="vbtns" style="margin-top:6px"><button class="btn sm" data-onay="${esc(id)}">Onayla</button></div>`:du==='onaylandi'?'<small>Onaylandı ✓</small>':''}</li>`}).join('')}</ul>`:'<p class="note">Henüz tamamlanan görev yok. Haritada bölgelerin arasındaki duraklarda açılırlar.</p>'}
+ <h3 style="margin-top:14px">Gerçek kitap görevi</h3><p class="note">Demir'in okuyacağı kitabı yazın. Okuyunca özetini gönderir, siz onaylarsınız.</p>
+ <div class="vbtns"><input id="kAd" placeholder="Kitabın adı" maxlength="80" value="${esc(k.ad)}" style="max-width:260px"><input id="kSay" inputmode="numeric" placeholder="Sayfa" maxlength="4" value="${k.sayfa||''}" style="max-width:100px"><button class="btn sm b3" id="kKaydet">${k.ad?'Yeni kitap ver':'Kitabı ver'}</button></div><p class="note" id="kMsg"></p></div>`}
+async function veliKaydet(D,fn){const V=vNorm(D.V);fn(V);V.t=Date.now();
+ if(D.kaynak==='bulut'){IZ.rows['i|veli']=V;saveIZ();try{await rpc('hc_yaz',{p_aile:IZ.aile,p_satirlar:[{tur:'i',anahtar:'veli',veri:V}]});return 'Kaydedildi, Demir\'in cihazına internet bağlanınca gider.'}catch(e){return 'Bağlanılamadı, tekrar deneyin.'}}
+ VA=V;saveV();if(bulutVar()&&B.aile)bulutGonder();return 'Kaydedildi.'}
 function bulutKart(){
  if(B.aile)return `<div class="vcard"><h3>Bulut eşitleme: açık</h3><p>Bu cihazın aile kodu:</p><p class="code">${esc(B.aile)}</p><p class="note">Kendi telefonunuzda bu oyunu açın, Ebeveyn Paneli'nde "Başka cihazı izle"ye bu kodu girin. Ya da şu bağlantıyı kendinize gönderin:</p><div class="vbtns"><button class="btn sm b3" id="bLink">İzleme bağlantısını paylaş</button><button class="btn sm b2" id="bNow">Şimdi gönder</button><button class="btn sm b2" id="bOff">Eşitlemeyi kapat</button></div><p class="note">Buluta yalnızca konu, doğru/yanlış, süre, tarih ve yanlış soruların metni gider. Ad ve kişisel bilgi gitmez. Kodu bilen kayıtları görebilir; kimseyle paylaşmayın.</p></div>`;
  return `<div class="vcard"><h3>Bulut eşitleme</h3><p class="note">Kayıtları kendi telefonunuzdan her yerden görmek için açın. Oyun internetsiz çalışmaya devam eder, internet gelince kayıtlar gönderilir.</p>
@@ -670,6 +767,12 @@ function vBind(D,A){
   if(x==='json')paylas(`hamamcan-yedek-${gun}.json`,'application/json',JSON.stringify({app:'hamamcan',surum:CON.surum,tarih:Date.now(),ilerleme:D.kaynak==='yerel'?S:{stars:D.stars,score:D.score},kayit:{c:D.c,o:D.o,ev:K.ev},sure:D.gun}),'Hamamcan yedek');
   if(x==='rapor'){const t=rapor(D,A);try{if(navigator.share){await navigator.share({title:'Hamamcan raporu',text:t});return msg('Paylaşıldı.')}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);msg('Rapor panoya kopyalandı, WhatsApp\'a yapıştırabilirsiniz.')}catch(e){msg(t)}}
   if(x==='kopya'){const t=rapor(D,A);try{await navigator.clipboard.writeText(t);msg('Rapor panoya kopyalandı.')}catch(e){msg(t)}}});
+ const m2=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+ $('#oAcik').onclick=async e=>{const on=!D.V.odul.acik;e.target.classList.toggle('on',on);m2('oMsg',await veliKaydet(D,V=>{V.odul.acik=on}));veli()};
+ $('#oKaydet').onclick=async()=>{const h=$('#oHedef').value.trim(),k=$('#oKaz').value.trim();m2('oMsg',await veliKaydet(D,V=>{if(h)V.odul.hedef=h;if(k)V.odul.kazandi=k}))};
+ if($('#oVer'))$('#oVer').onclick=async()=>{m2('oMsg',await veliKaydet(D,V=>{V.odul.verildi=Date.now()}));veli()};
+ $('#vBody').querySelectorAll('[data-onay]').forEach(b=>b.onclick=async()=>{const id=b.dataset.onay;await veliKaydet(D,V=>{V.onay[id]=Date.now()});veli()});
+ $('#kKaydet').onclick=async()=>{const ad=$('#kAd').value.trim(),sy=parseInt($('#kSay').value,10)||0;if(!ad)return m2('kMsg','Kitabın adını yazın.');m2('kMsg',await veliKaydet(D,V=>{if(V.kitap.ad!==ad||!V.kitap.id)V.kitap.id=String(Date.now());V.kitap.ad=ad;V.kitap.sayfa=sy}))};
  const imp=$('#vImp');if(imp)imp.onchange=()=>{const f=imp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=='hamamcan'||!j.kayit)throw 0;
    dialog(`<h2>Yedek geri yüklensin mi?</h2><p>${F(j.kayit.c.length)} soru kaydı ve ilerleme bu cihazdakilerle birleştirilecek.</p><div class="homebtns"><button class="btn b2" id="iNo">Vazgeç</button><button class="btn" id="iYes">Geri yükle</button></div>`,()=>{$('#iNo').onclick=closeDlg;$('#iYes').onclick=()=>{
     const ts=new Set(K.c.map(r=>r.t));K.c=K.c.concat(j.kayit.c.filter(r=>!ts.has(r.t))).sort((a,b)=>a.t-b.t);const os=new Set(K.o.map(o=>o.id));K.o=K.o.concat((j.kayit.o||[]).filter(o=>!os.has(o.id))).sort((a,b)=>a.bas-b.bas);
@@ -693,6 +796,66 @@ function alertMsg(t){msg(t)}
 async function izle(k){if(IZ.aile!==k)IZ={aile:k,rows:{},son:'1970-01-01T00:00:00Z',cekildi:0};saveIZ();VP.kay='bulut';msg('Kayıtlar yükleniyor…');try{await bulutCek()}catch(e){}veli()}
 /* izleme bağlantısı: ...#izle-KOD */
 if(/^#izle-[A-Z0-9]{16}$/i.test(location.hash)){const k=kodTemiz(location.hash.slice(6));history.replaceState(null,'',location.pathname);setTimeout(()=>pinIste(()=>izle(k)),300)}
+
+/* ---------- ara duraklar, görevler ve aile ödülü ---------- */
+const DUR=CON.duraklar||[];
+const KG='hamamcan_gorev_v1',KV='hamamcan_veli_v1';
+let GV={};try{GV=JSON.parse(localStorage.getItem(KG)||'{}')||{}}catch(e){}
+const saveG=()=>{GV._t=Date.now();try{localStorage.setItem(KG,JSON.stringify(GV))}catch(e){}};
+const vDef=()=>({t:0,odul:{acik:!!(CON.odul&&CON.odul.acik),hedef:(CON.odul||{}).hedef||'',kazandi:(CON.odul||{}).kazandi||'',verildi:0},kitap:{id:'',ad:'',sayfa:0},onay:{}});
+const vNorm=v=>{const d=vDef();v=v||{};return{t:v.t||0,odul:Object.assign(d.odul,v.odul||{}),kitap:Object.assign(d.kitap,v.kitap||{}),onay:Object.assign({},v.onay||{})}};
+let VA=vDef();try{VA=vNorm(JSON.parse(localStorage.getItem(KV)||'null'))}catch(e){}
+const saveV=()=>{try{localStorage.setItem(KV,JSON.stringify(VA))}catch(e){}};
+const gKey=d=>d.tur==='kitap'?'kitap-'+(VA.kitap.id||'yok'):d.id;
+const dOpen=d=>S.unlockAll||(wOpen(d.sonra)&&(S.stars[sk(d.sonra,1)]||0)>0);
+const gDurum=(id,G=GV,V=VA)=>{const g=G[id];if(!g)return '';if(g.durum==='onay'&&V.onay[id])return 'onaylandi';return g.durum};
+const rozet=()=>DUR.filter(d=>['bitti','onaylandi'].includes(gDurum(gKey(d)))).length;
+const allDone=()=>W.every((_,i)=>wDone(i));
+function odulKontrol(){if(allDone()&&!(GV._odul&&GV._odul.kazandi)){GV._odul={kazandi:Date.now()};saveG();event('Aile ödülü kazanıldı');return true}return false}
+function odulBanner(){const o=VA.odul;if(!o.acik)return '';const kz=GV._odul&&GV._odul.kazandi;
+ if(o.verildi&&kz)return `<div class="odul ok">${giftSvg()}<div><b>Ödülün verildi!</b><br>Afiyetle oyna, ${esc(S.name||'Demir')}.</div></div>`;
+ if(kz)return `<div class="odul">${giftSvg()}<div><b>Ödülü kazandın!</b><br>Bu ekranı babana göster.</div></div>`;
+ const n=W.filter((_,i)=>wDone(i)).length;return `<div class="odul">${giftSvg()}<div><b>Aile ödülü</b><br>${esc(tpl(o.hedef))}<small>${n} / ${W.length} parça</small></div></div>`}
+function giftSvg(){return '<svg viewBox="0 0 64 64" class="gift" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="5" fill="#ff6b6b"/><rect x="4" y="18" width="56" height="12" rx="4" fill="#ff8f8f"/><rect x="28" y="18" width="8" height="40" fill="#ffc83d"/><path d="M32 18 C22 4 10 10 18 18 M32 18 C42 4 54 10 46 18" stroke="#ffc83d" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'}
+function odulEkrani(sonra){if(!VA.odul.acik)return sonra();snd('win');
+ dialog(`<div style="text-align:center">${giftSvg().replace('class="gift"','class="gift big"')}<h2>Aile ödülü!</h2><div class="chr" style="width:110px;margin:0 auto">${hc('wow')}</div><p style="font-size:20px">${esc(tpl(VA.odul.kazandi))}</p><p class="note">${tarih(GV._odul.kazandi)}</p><div class="homebtns"><button class="btn" id="oOk">Harika!</button></div></div>`,()=>{$('#oOk').onclick=()=>{closeDlg();sonra()}})}
+
+/* haritadaki durak kartı */
+function durakKart(d){const id=gKey(d),du=gDurum(id),op=dOpen(d),lab={okuma:'Okuma durağı',arastirma:'Araştırma görevi',kitap:'Kitap görevi'}[d.tur];
+ const st=du==='onaylandi'||du==='bitti'?'<span class="dst ok">Tamamlandı ✓</span>':du==='onay'?'<span class="dst">Babanın onayı bekleniyor</span>':'';
+ return `<button class="durak ${op?'':'lock'}" data-d="${esc(d.id)}" ${op?'':'disabled'}><span class="dico">${durakIkon(d.tur)}</span><span><small>${lab} · isteğe bağlı · ${esc(d.sure||'')}</small><b>${op?esc(d.baslik):'Önceki bölgenin 1. bölümünü geç'}</b>${st}</span></button>`}
+function durakIkon(t){return t==='okuma'?'<svg viewBox="0 0 40 40"><path d="M4 9 Q12 5 20 10 Q28 5 36 9 V32 Q28 28 20 33 Q12 28 4 32Z" fill="#fff" stroke="#1d2b4f" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 10 V33" stroke="#1d2b4f" stroke-width="2.5"/></svg>':t==='kitap'?'<svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3" fill="#ffc83d" stroke="#1d2b4f" stroke-width="2.5"/><path d="M13 12 H27 M13 18 H27 M13 24 H22" stroke="#1d2b4f" stroke-width="2.5" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="#d9f6ff" stroke="#1d2b4f" stroke-width="3"/><path d="M25 25 L35 35" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round"/></svg>'}
+
+/* durak ekranı */
+let DZ=null;
+function durakAc(did){const d=DUR.find(x=>x.id===did);if(!d)return;DZ={d,id:gKey(d),adim:0,qi:0,dogru:0,cev:{}};snd('ok');durakCiz();scr('durak')}
+function durakCiz(){const{d,id}=DZ,g=GV[id],du=gDurum(id);let h='';
+ const bas=`<div class="talk"><div class="chr">${hc(du?'happy':'wow')}</div><div class="bub">${esc(tpl(d.giris||(d.tur==='okuma'?'“Birlikte okuyalım mı? Sonunda birkaç soru soracağım, kolay olacak!”':'“Hadi başlayalım!”')))}</div></div>`;
+ if(d.tur==='okuma'&&DZ.adim===0){h=bas+`<article class="okuma"><h2>${esc(d.baslik)}</h2>${(d.metin||[]).map(p=>`<p>${esc(tpl(p))}</p>`).join('')}</article><button class="btn next" id="dzGo">Okudum, sorulara geç</button>`}
+ else if(d.tur==='okuma'){const q=d.sorular[DZ.qi];if(!q){return durakBitir()}
+  if(!DZ.opts)DZ.opts=shuf([{h:esc(q.dogru),ok:true}].concat((q.yanlislar||[]).map(y=>({h:esc(y),ok:false}))));
+  h=`<div class="talk"><div class="chr">${hc('happy')}</div><div class="bub" id="dzBub">Soru ${DZ.qi+1} / ${d.sorular.length}</div></div><div class="card"><div class="qt">${esc(q.soru)}</div></div><div class="opts one">${DZ.opts.map((o,i)=>`<button class="opt txt" data-i="${i}">${o.h}</button>`).join('')}</div><button class="btn b3 next" id="dzNext" hidden>Devam et</button><button class="btn b2 sm" id="dzMetin" style="margin-top:8px">Metne tekrar bak</button>`}
+ else if(d.tur==='kitap'&&!VA.kitap.ad){h=bas+`<div class="card"><h2>${esc(d.baslik)}</h2><p>Henüz bir kitap seçilmedi. Babanla birlikte okumak istediğin bir kitap seçin. Baban kitabı Ebeveyn Paneli'nden ekleyince görev burada açılır.</p></div>`}
+ else{const sonuc=du?`<div class="card ok2"><b>${du==='onay'?'Gönderildi! Baban onaylayınca rozetin gelecek.':'Görev tamamlandı! Rozetini kazandın.'}</b>${d.bilgi&&du!=='onay'?`<p><b>Biliyor musun?</b> ${esc(d.bilgi)}</p>`:''}</div>`:'';
+  h=bas+sonuc+`<div class="card gorev"><h2>${esc(d.tur==='kitap'?VA.kitap.ad:d.baslik)}</h2>${d.tur==='kitap'?`<p>Hedef: <b>${VA.kitap.sayfa||'?'} sayfa</b> oku, sonra aşağıyı doldur.</p>`:`<ol>${(d.adimlar||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`}</div>
+  <form class="card gform" id="dzForm">${(d.alanlar||[]).map((a,i)=>{const v=g&&g.cevap?g.cevap[i]:'';return `<label class="gl"><span>${esc(a.etiket)}</span>${a.tip==='secim'?`<span class="sec">${a.secenekler.map(s=>`<button type="button" class="${v===s?'on':''}" data-a="${i}" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</span>`:a.tip==='uzun'?`<textarea data-a="${i}" maxlength="300" rows="3">${esc(v||'')}</textarea>`:`<span class="inp"><input data-a="${i}" ${a.tip==='sayi'?'inputmode="numeric" pattern="[0-9]*" maxlength="5"':'maxlength="120"'} value="${esc(v||'')}">${a.birim?`<em>${esc(a.birim)}</em>`:''}</span>`}</label>`}).join('')}
+  <p class="note" id="dzMsg"></p><button class="btn next" type="submit">${du?'Güncelle':d.tur==='kitap'?'Babama gönder':'Görevi bitir'}</button></form>`}
+ $('#dzBody').innerHTML=h;durakBagla()}
+function durakBagla(){const{d}=DZ,q=id=>document.getElementById(id);
+ if(q('dzGo'))q('dzGo').onclick=()=>{DZ.adim=1;DZ.opts=null;snd('ok');durakCiz();scrollTo(0,0)};
+ if(q('dzMetin'))q('dzMetin').onclick=()=>{DZ.adim=0;durakCiz()};
+ const opts=$('#dzBody').querySelector('.opts');if(opts)opts.onclick=e=>{const b=e.target.closest('button');if(!b||DZ.kilit)return;DZ.kilit=true;const o=DZ.opts[+b.dataset.i],q2=d.sorular[DZ.qi];
+  K.c.push({t:Date.now(),w:-1,l:0,k:'Okuma anlama',tp:d.id,ok:o.ok?1:0,ms:0,y:0,...(o.ok?{}:{q:q2.soru,v:plain(o.h),d:q2.dogru})});saveK();
+  if(o.ok){DZ.dogru++;snd('ok');b.classList.add('ok');$('#dzBub').innerHTML=pick(PRAISE())}else{snd('no');b.classList.add('no');opts.querySelectorAll('.opt').forEach((x,i)=>{if(DZ.opts[i].ok)x.classList.add('ok')});$('#dzBub').innerHTML='“Olsun! Metinde bu kısmı birlikte bulalım, doğrusu yeşil olan.”'}
+  q('dzNext').hidden=false};
+ if(q('dzNext'))q('dzNext').onclick=()=>{DZ.qi++;DZ.opts=null;DZ.kilit=false;durakCiz()};
+ const f=q('dzForm');if(f){f.querySelectorAll('.sec').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  f.onsubmit=e=>{e.preventDefault();const cev=(d.alanlar||[]).map((a,i)=>{if(a.tip==='secim'){const b=f.querySelector(`.sec button.on[data-a="${i}"]`);return b?b.dataset.v:''}const el=f.querySelector(`[data-a="${i}"]`);return(el.value||'').trim().slice(0,a.tip==='uzun'?300:120)});
+   const bos=cev.filter(x=>!x).length;if(bos){$('#dzMsg').textContent=`${bos} kutu boş kaldı. Hepsini doldurursan görev tamamlanır.`;return}
+   const kitap=d.tur==='kitap';GV[DZ.id]={durum:kitap?'onay':'bitti',t:Date.now(),tur:d.tur,baslik:kitap?VA.kitap.ad:d.baslik,cevap:cev,etiket:(d.alanlar||[]).map(a=>a.etiket)};saveG();snd('win');bulutGonder();durakCiz();scrollTo(0,0)}}}
+function durakBitir(){const{d}=DZ;GV[DZ.id]={durum:'bitti',t:Date.now(),tur:'okuma',baslik:d.baslik,dogru:DZ.dogru,toplam:d.sorular.length};saveG();snd('win');bulutGonder();
+ $('#dzBody').innerHTML=`<div class="card" style="text-align:center"><div class="chr" style="width:140px;margin:0 auto">${hc('wow')}</div><h2>Okuma rozeti kazandın!</h2><p style="font-size:19px">${DZ.dogru} / ${d.sorular.length} soruyu doğru yanıtladın. <b>Hamamcan:</b> “Okuyan böcek, kaybolmaz!”</p><div class="homebtns"><button class="btn" id="dzMap">Haritaya dön</button></div></div>`;$('#dzMap').onclick=map}
+$('#dzBack').onclick=map;
 
 home();
 }

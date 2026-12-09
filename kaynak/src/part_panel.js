@@ -18,18 +18,21 @@ async function bulutGonder(keep){if(!bulutVar()||!B.aile||syncing||!navigator.on
   K.c.filter(r=>r.t>B.cSon).forEach(r=>{const v=Object.assign({},r);if(v.q)v.q=anon(v.q);rows.push({tur:'c',anahtar:dev+'-'+r.t,veri:v})});
   K.o.filter(o=>o.son>B.oSon-60000).forEach(o=>rows.push({tur:'o',anahtar:dev+'-'+o.id,veri:o}));
   Object.keys(GUN).filter(g=>!B.son||g>=dkey(B.son-3*864e5)).forEach(g=>rows.push({tur:'g',anahtar:dev+'-'+g,veri:{g,sn:GUN[g]}}));
-  rows.push({tur:'i',anahtar:dev,veri:{stars:S.stars,score:S.score,surum:CON.surum||'',t:Date.now()}});
+  rows.push({tur:'i',anahtar:dev,veri:{stars:S.stars,score:S.score,surum:CON.surum||'',t:Date.now(),odul:GV._odul||null}});
+  Object.keys(GV).filter(k=>k[0]!=='_'&&(GV[k].t||0)>B.oSon-60000).forEach(k=>{const v=Object.assign({},GV[k]);if(v.cevap)v.cevap=v.cevap.map(anon);rows.push({tur:'i',anahtar:dev+'-g-'+k,veri:Object.assign(v,{id:k})})});
+  if(VA.t&&VA.t>(B.vPush||0))rows.push({tur:'i',anahtar:'veli',veri:VA});
   const maxC=K.c.reduce((m,r)=>Math.max(m,r.t),B.cSon),now=Date.now();
   for(let i=0;i<rows.length;i+=400)await rpc('hc_yaz',{p_aile:B.aile,p_satirlar:rows.slice(i,i+400)},keep);
-  B.cSon=maxC;B.oSon=now;B.son=now;B.hata=''}
+  B.cSon=maxC;B.oSon=now;B.son=now;B.hata='';if(VA.t)B.vPush=VA.t;
+  const gel=await rpc('hc_oku',{p_aile:B.aile,p_sonra:B.vSon||'1970-01-01T00:00:00Z'});gel.forEach(x=>{if(x.guncel>(B.vSon||''))B.vSon=x.guncel;if(x.tur==='i'&&x.anahtar==='veli'&&x.veri&&(x.veri.t||0)>VA.t){VA=vNorm(x.veri);saveV();B.vPush=VA.t}})}
  catch(e){B.hata=String(e.message||e).slice(0,140)}
  finally{saveB();syncing=false}}
 async function bulutCek(){if(!bulutVar()||!IZ.aile)return;let n=0;
  for(let g=0;g<40;g++){const r=await rpc('hc_oku',{p_aile:IZ.aile,p_sonra:IZ.son});r.forEach(x=>{IZ.rows[x.tur+'|'+x.anahtar]=x.veri;if(x.guncel>IZ.son)IZ.son=x.guncel});n+=r.length;if(r.length<5000)break}
  IZ.cekildi=Date.now();saveIZ();return n}
-function bulutVeri(){const c=[],o=[],gun={};let ilr={stars:{},score:0,t:0};
- for(const[k,v]of Object.entries(IZ.rows)){const t=k.split('|')[0];if(t==='c')c.push(v);else if(t==='o')o.push(v);else if(t==='g')gun[v.g]=(gun[v.g]||0)+v.sn;else if(t==='i'){for(const[s,n]of Object.entries(v.stars||{}))ilr.stars[s]=Math.max(ilr.stars[s]||0,n);ilr.score=Math.max(ilr.score,v.score||0);ilr.t=Math.max(ilr.t,v.t||0)}}
- c.sort((a,b)=>a.t-b.t);o.sort((a,b)=>a.bas-b.bas);return{c,o,gun,ilr}}
+function bulutVeri(){const c=[],o=[],gun={},G={};let ilr={stars:{},score:0,t:0},V=vDef();
+ for(const[k,v]of Object.entries(IZ.rows)){const[t,an]=k.split('|');if(t==='c')c.push(v);else if(t==='o')o.push(v);else if(t==='g')gun[v.g]=(gun[v.g]||0)+v.sn;else if(t==='i'&&an==='veli')V=vNorm(v);else if(t==='i'&&an.includes('-g-')){if(!G[v.id]||(v.t||0)>(G[v.id].t||0))G[v.id]=v}else if(t==='i'){if(v.odul&&v.odul.kazandi&&!(G._odul&&G._odul.kazandi<=v.odul.kazandi))G._odul=v.odul;for(const[s,n]of Object.entries(v.stars||{}))ilr.stars[s]=Math.max(ilr.stars[s]||0,n);ilr.score=Math.max(ilr.score,v.score||0);ilr.t=Math.max(ilr.t,v.t||0)}}
+ c.sort((a,b)=>a.t-b.t);o.sort((a,b)=>a.bas-b.bas);return{c,o,gun,ilr,G,V}}
 if(bulutVar()){addEventListener('online',()=>bulutGonder());setInterval(()=>bulutGonder(),120000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bulutGonder(true)});setTimeout(()=>bulutGonder(),3000)}
 
 /* ---------- ebeveyn paneli ---------- */
@@ -51,8 +54,8 @@ const sure=sn=>{sn=Math.round(sn);if(sn<60)return sn+' sn';const d=Math.round(sn
 const tarih=t=>{const d=new Date(t);return `${d.getDate()}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const kisa=t=>{const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
 const gunAd=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'short'})};
-const wAd=w=>W[w]?W[w].name:`${w+1}. bölge`;
-function veriAl(){if(VP.kay==='bulut'&&IZ.aile){const v=bulutVeri();return{c:v.c,o:v.o,gun:v.gun,stars:v.ilr.stars,score:v.ilr.score,kaynak:'bulut'}}return{c:K.c,o:K.o,gun:GUN,stars:S.stars,score:S.score,kaynak:'yerel'}}
+const wAd=w=>w<0?'Okuma durağı':W[w]?W[w].name:`${w+1}. bölge`;
+function veriAl(){if(VP.kay==='bulut'&&IZ.aile){const v=bulutVeri();return{c:v.c,o:v.o,gun:v.gun,stars:v.ilr.stars,score:v.ilr.score,G:v.G,V:v.V,kaynak:'bulut'}}return{c:K.c,o:K.o,gun:GUN,stars:S.stars,score:S.score,G:GV,V:VA,kaynak:'yerel'}}
 function analiz(D,ara){const sinir=ara?Date.now()-ara*864e5:0,c=D.c.filter(r=>r.t>=sinir),o=D.o.filter(x=>x.bas>=sinir);
  const kz={};c.forEach(r=>{const k=r.k;const z=kz[k]||(kz[k]={k,n:0,d:0,ms:0,w:{}});z.n++;z.d+=r.ok;z.ms+=r.ms;z.w[sk(r.w,r.l)]=(z.w[sk(r.w,r.l)]||0)+(r.ok?0:1)});
  const konular=Object.values(kz).map(z=>Object.assign(z,{p:z.d/z.n,ort:z.ms/z.n/1000})).sort((a,b)=>a.p-b.p||b.n-a.n);
@@ -78,8 +81,10 @@ function veli(){const D=veriAl(),A=analiz(D,VP.ara),bulutAc=bulutVar()&&IZ.aile;
   <div class="days">${A.gunler.map(g=>{const s=D.gun[g]||0,h=Math.round(s/maxG*100),lab=g===A.bug||s===maxG&&s>0;return `<div class="day" title="${gunAd(g)}: ${sure(s)}, ${A.qd[g]||0} soru"><span class="dv">${lab&&s?sure(s):''}</span><i style="height:${Math.max(h,s?4:0)}%"></i><small>${+g.slice(8)}</small></div>`}).join('')}</div>
   <p class="note">Çubuğun üstüne dokunun ya da gelin: gün, süre ve soru sayısı.</p></div>
  <div class="vcard"><h3>Zayıf konular</h3>${oneri?`<ul class="tips">${oneri}</ul>`:`<p class="note">${A.top<10?'Değerlendirme için biraz daha soru çözülmeli.':'Şu an %70\'in altında kalan konu yok. Harika!'}</p>`}</div>
+ ${odulKart(D)}
+ ${gorevKart(D)}
  <div class="vcard"><h3>Konu bazında başarı</h3>${A.konular.length?`<div class="topics">${A.konular.map(z=>{const p=Math.round(z.p*100),cls=z.n>=5&&z.p<.7?'low':p>=85?'hi':'';return `<div class="tr"><span class="tk">${esc(z.k)}${cls==='low'?' <em>zayıf</em>':''}</span><span class="tb"><i class="${cls}" style="width:${p}%"></i></span><span class="tv">%${p}</span><span class="tn">${z.d}/${z.n} · ${z.ort.toFixed(0)} sn</span></div>`}).join('')}</div><p class="note">Yüzde: doğru oranı. Sağda: doğru/toplam soru ve soru başına ortalama süre.</p>`:'<p class="note">Bu aralıkta çözülmüş soru yok.</p>'}</div>
- <div class="vcard"><h3>Son oturumlar</h3>${sesler.length?`<div class="scroll"><table><thead><tr><th>Tarih</th><th>Bölüm</th><th>Doğru</th><th>Yıldız</th><th>Süre</th><th>Durum</th></tr></thead><tbody>${sesler.map(o=>`<tr><td>${tarih(o.bas)}</td><td>${esc(wAd(o.w))} ${o.l}</td><td class="n">${o.d}/${o.n}</td><td>${'★'.repeat(o.yildiz||0)||'–'}</td><td class="n">${sure((o.son-o.bas)/1000)}</td><td>${durumAd[o.durum]||''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz oturum yok.</p>'}</div>
+ <div class="vcard"><h3>Son oturumlar</h3>${sesler.length?`<div class="scroll"><table><thead><tr><th>Tarih</th><th>Bölüm</th><th>Doğru</th><th>Yıldız</th><th>Süre</th><th>Durum</th></tr></thead><tbody>${sesler.map(o=>`<tr><td>${tarih(o.bas)}</td><td>${esc(wAd(o.w))} ${o.l||''}</td><td class="n">${o.d}/${o.n}</td><td>${'★'.repeat(o.yildiz||0)||'–'}</td><td class="n">${sure((o.son-o.bas)/1000)}</td><td>${durumAd[o.durum]||''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz oturum yok.</p>'}</div>
  <div class="vcard"><h3>Son yanlışlar</h3>${yanl.length?`<ul class="wrongs">${yanl.map(r=>`<li><div>${esc(r.q)}</div><small>Verdiği: <b class="bad">${esc(r.v||'?')}</b> · Doğrusu: <b>${esc(r.d||'?')}</b> · ${esc(r.k)} · ${tarih(r.t)}</small></li>`).join('')}</ul>`:'<p class="note">Bu aralıkta yanlış yok.</p>'}</div>
  <div class="vcard"><h3>Dışa aktar ve paylaş</h3>
   <p class="note">CSV dosyası Excel ya da Google E-Tablolar ile açılır. JSON dosyası tam yedektir, başka cihaza "Yedeği geri yükle" ile taşınabilir.</p>
@@ -94,6 +99,25 @@ function veli(){const D=veriAl(),A=analiz(D,VP.ara),bulutAc=bulutVar()&&IZ.aile;
   ${K.ev.length?`<details><summary>Olaylar (${K.ev.length})</summary><ul class="note">${K.ev.slice(-20).reverse().map(e=>`<li>${tarih(e.t)}: ${esc(e.e)}</li>`).join('')}</ul></details>`:''}
   <p class="note">Sürüm ${esc(CON.surum||'')} · ${F(K.c.length)} soru kaydı${kayitHata?' · <b>Uyarı: cihaz hafızası dolu, kayıt yazılamadı</b>':''}</p></div>`;
  vBind(D,A);scr('veli')}
+function odulKart(D){const o=D.V.odul,kz=D.G._odul&&D.G._odul.kazandi,n=W.filter((_,i)=>(D.stars[sk(i,1)]||0)>0&&W[i].lv.every((_,j)=>(D.stars[sk(i,j+1)]||0)>0)).length;
+ return `<div class="vcard"><h3>Aile ödülü</h3>
+ <div class="row"><div><b>Ödül gösterilsin</b><div class="note">Ana sayfada hedef olarak, oyun bitince kutlama ekranında görünür.</div></div><button class="sw ${o.acik?'on':''}" id="oAcik" aria-label="Ödül açık"></button></div>
+ <label class="gl"><span>Hedef yazısı (ana sayfada)</span><textarea id="oHedef" rows="2" maxlength="160">${esc(o.hedef)}</textarea></label>
+ <label class="gl"><span>Kazanınca çıkan yazı ({ad} = oyuncunun adı)</span><textarea id="oKaz" rows="3" maxlength="200">${esc(o.kazandi)}</textarea></label>
+ <div class="vbtns"><button class="btn sm b3" id="oKaydet">Kaydet</button></div>
+ <p><b>Durum:</b> ${kz?`Kazanıldı (${tarih(kz)})${o.verildi?`, ödül verildi (${tarih(o.verildi)})`:''}`:`Henüz kazanılmadı. Tamamlanan bölge: ${n} / ${W.length}`}</p>
+ ${kz&&!o.verildi?'<div class="vbtns"><button class="btn sm" id="oVer">Ödülü verdim</button></div>':''}
+ <p class="note" id="oMsg"></p></div>`}
+function gorevKart(D){const L=Object.entries(D.G).filter(([k])=>k[0]!=='_').sort((a,b)=>(b[1].t||0)-(a[1].t||0));const k=D.V.kitap;
+ return `<div class="vcard"><h3>Okuma ve araştırma görevleri</h3>
+ ${L.length?`<ul class="wrongs">${L.map(([id,g])=>{const du=g.durum==='onay'&&D.V.onay[id]?'onaylandi':g.durum;return `<li><div><b>${esc(g.baslik||id)}</b> · ${g.tur==='okuma'?'Okuma':g.tur==='kitap'?'Kitap':'Araştırma'} · ${tarih(g.t)}</div>
+  ${g.tur==='okuma'?`<small>Anlama soruları: ${g.dogru}/${g.toplam} doğru</small>`:`<small>${(g.cevap||[]).map((c,i)=>`${esc(((g.etiket||[])[i]||'').replace(/[?.:]\s*$/,''))}: <b>${esc(c)}</b>`).join('<br>')}</small>`}
+  ${du==='onay'?`<div class="vbtns" style="margin-top:6px"><button class="btn sm" data-onay="${esc(id)}">Onayla</button></div>`:du==='onaylandi'?'<small>Onaylandı ✓</small>':''}</li>`}).join('')}</ul>`:'<p class="note">Henüz tamamlanan görev yok. Haritada bölgelerin arasındaki duraklarda açılırlar.</p>'}
+ <h3 style="margin-top:14px">Gerçek kitap görevi</h3><p class="note">Demir'in okuyacağı kitabı yazın. Okuyunca özetini gönderir, siz onaylarsınız.</p>
+ <div class="vbtns"><input id="kAd" placeholder="Kitabın adı" maxlength="80" value="${esc(k.ad)}" style="max-width:260px"><input id="kSay" inputmode="numeric" placeholder="Sayfa" maxlength="4" value="${k.sayfa||''}" style="max-width:100px"><button class="btn sm b3" id="kKaydet">${k.ad?'Yeni kitap ver':'Kitabı ver'}</button></div><p class="note" id="kMsg"></p></div>`}
+async function veliKaydet(D,fn){const V=vNorm(D.V);fn(V);V.t=Date.now();
+ if(D.kaynak==='bulut'){IZ.rows['i|veli']=V;saveIZ();try{await rpc('hc_yaz',{p_aile:IZ.aile,p_satirlar:[{tur:'i',anahtar:'veli',veri:V}]});return 'Kaydedildi, Demir\'in cihazına internet bağlanınca gider.'}catch(e){return 'Bağlanılamadı, tekrar deneyin.'}}
+ VA=V;saveV();if(bulutVar()&&B.aile)bulutGonder();return 'Kaydedildi.'}
 function bulutKart(){
  if(B.aile)return `<div class="vcard"><h3>Bulut eşitleme: açık</h3><p>Bu cihazın aile kodu:</p><p class="code">${esc(B.aile)}</p><p class="note">Kendi telefonunuzda bu oyunu açın, Ebeveyn Paneli'nde "Başka cihazı izle"ye bu kodu girin. Ya da şu bağlantıyı kendinize gönderin:</p><div class="vbtns"><button class="btn sm b3" id="bLink">İzleme bağlantısını paylaş</button><button class="btn sm b2" id="bNow">Şimdi gönder</button><button class="btn sm b2" id="bOff">Eşitlemeyi kapat</button></div><p class="note">Buluta yalnızca konu, doğru/yanlış, süre, tarih ve yanlış soruların metni gider. Ad ve kişisel bilgi gitmez. Kodu bilen kayıtları görebilir; kimseyle paylaşmayın.</p></div>`;
  return `<div class="vcard"><h3>Bulut eşitleme</h3><p class="note">Kayıtları kendi telefonunuzdan her yerden görmek için açın. Oyun internetsiz çalışmaya devam eder, internet gelince kayıtlar gönderilir.</p>
@@ -118,6 +142,12 @@ function vBind(D,A){
   if(x==='json')paylas(`hamamcan-yedek-${gun}.json`,'application/json',JSON.stringify({app:'hamamcan',surum:CON.surum,tarih:Date.now(),ilerleme:D.kaynak==='yerel'?S:{stars:D.stars,score:D.score},kayit:{c:D.c,o:D.o,ev:K.ev},sure:D.gun}),'Hamamcan yedek');
   if(x==='rapor'){const t=rapor(D,A);try{if(navigator.share){await navigator.share({title:'Hamamcan raporu',text:t});return msg('Paylaşıldı.')}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);msg('Rapor panoya kopyalandı, WhatsApp\'a yapıştırabilirsiniz.')}catch(e){msg(t)}}
   if(x==='kopya'){const t=rapor(D,A);try{await navigator.clipboard.writeText(t);msg('Rapor panoya kopyalandı.')}catch(e){msg(t)}}});
+ const m2=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+ $('#oAcik').onclick=async e=>{const on=!D.V.odul.acik;e.target.classList.toggle('on',on);m2('oMsg',await veliKaydet(D,V=>{V.odul.acik=on}));veli()};
+ $('#oKaydet').onclick=async()=>{const h=$('#oHedef').value.trim(),k=$('#oKaz').value.trim();m2('oMsg',await veliKaydet(D,V=>{if(h)V.odul.hedef=h;if(k)V.odul.kazandi=k}))};
+ if($('#oVer'))$('#oVer').onclick=async()=>{m2('oMsg',await veliKaydet(D,V=>{V.odul.verildi=Date.now()}));veli()};
+ $('#vBody').querySelectorAll('[data-onay]').forEach(b=>b.onclick=async()=>{const id=b.dataset.onay;await veliKaydet(D,V=>{V.onay[id]=Date.now()});veli()});
+ $('#kKaydet').onclick=async()=>{const ad=$('#kAd').value.trim(),sy=parseInt($('#kSay').value,10)||0;if(!ad)return m2('kMsg','Kitabın adını yazın.');m2('kMsg',await veliKaydet(D,V=>{if(V.kitap.ad!==ad||!V.kitap.id)V.kitap.id=String(Date.now());V.kitap.ad=ad;V.kitap.sayfa=sy}))};
  const imp=$('#vImp');if(imp)imp.onchange=()=>{const f=imp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=='hamamcan'||!j.kayit)throw 0;
    dialog(`<h2>Yedek geri yüklensin mi?</h2><p>${F(j.kayit.c.length)} soru kaydı ve ilerleme bu cihazdakilerle birleştirilecek.</p><div class="homebtns"><button class="btn b2" id="iNo">Vazgeç</button><button class="btn" id="iYes">Geri yükle</button></div>`,()=>{$('#iNo').onclick=closeDlg;$('#iYes').onclick=()=>{
     const ts=new Set(K.c.map(r=>r.t));K.c=K.c.concat(j.kayit.c.filter(r=>!ts.has(r.t))).sort((a,b)=>a.t-b.t);const os=new Set(K.o.map(o=>o.id));K.o=K.o.concat((j.kayit.o||[]).filter(o=>!os.has(o.id))).sort((a,b)=>a.bas-b.bas);

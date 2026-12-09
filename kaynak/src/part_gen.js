@@ -25,14 +25,16 @@ const TIP={
  ceks:{k:'Eksik çarpan',f(){const a=R(2,10),b=R(2,10),c=a*b;return NQ(`<span class="big">? × ${b} = ${c}</span>Eksik sayı kaç?`,a,near(a,[1,-1,2,-2]),`${a} × ${b} = ${c} olduğu için eksik sayı ${a}. (${c} ÷ ${b} = ${a})`)}},
  ctab:{k:'Çarpım tablosu',f(){return carp('tab',R(2,10),R(2,10))}},
  c21:{k:'İki basamaklı × bir basamaklı',f(){return carp('iki',R(12,49),R(2,9))}},
- c10:{k:'10 ve 100 ile çarpma',f(){return carp('on',R(2,99),pick([10,100]))}},
+ c10:{k:'10, 100, 1000 ile çarpma',f(L){return carp('on',R(2,99),pick(L>=3?[10,100,1000]:[10,100]))}},
+ c32:{k:'Üç basamaklı × iki basamaklı',f(){return carp('ikiiki',R(101,499),R(11,39))}},
  c22:{k:'İki basamaklı × iki basamaklı',f(){return carp('ikiiki',R(12,39),R(11,25))}},
  c31:{k:'Üç basamaklı × bir basamaklı',f(){return carp('uc',R(101,399),R(2,9))}},
  /* Bölme */
  btab:{k:'Bölme tablosu',f(){const b=R(2,10),q=R(2,10),a=b*q;return NQ(`<span class="big">${a} ÷ ${b} = ?</span>`,q,near(q,[1,-1,2,-2]),`${a} ÷ ${b} = ${q}, çünkü ${q} × ${b} = ${a}.`)}},
  beks:{k:'Eksik bölen',f(){const b=R(2,10),q=R(2,10),a=b*q;return NQ(`<span class="big">${a} ÷ ? = ${q}</span>Eksik sayı kaç?`,b,near(b,[1,-1,2,q-b]),`${a} ÷ ${b} = ${q}, çünkü ${q} × ${b} = ${a}.`)}},
  btam:{k:'Kalansız bölme',f(L){const b=R(2,9),q=R(11,L===3?120:60),a=b*q;return NQ(`<span class="big">${F(a)} ÷ ${b} = ?</span>`,q,near(q,[1,-1,10,-10,2]),`${F(a)} ÷ ${b} = ${q}. Kontrol: ${q} × ${b} = ${F(a)}.`)}},
- b10:{k:'10 ve 100 ile bölme',f(){const b=pick([10,100]),q=R(2,99),a=q*b;return NQ(`<span class="big">${F(a)} ÷ ${b} = ?</span>`,q,[q*10,Math.floor(q/10)||q+10,q+1,q*100],`${b} ile bölerken sağdan ${b===10?'bir':'iki'} sıfır sileriz: ${F(a)} ÷ ${b} = ${q}.`)}},
+ b10:{k:'10, 100, 1000 ile bölme',f(L){const b=pick(L>=3?[10,100,1000]:[10,100]),q=R(2,99),a=q*b;return NQ(`<span class="big">${F(a)} ÷ ${F(b)} = ?</span>`,q,[q*10,Math.floor(q/10)||q+10,q+1,q*100],`${F(b)} ile bölerken sağdan ${SIF[b]} sıfır sileriz: ${F(a)} ÷ ${F(b)} = ${q}.`)}},
+ b2b:{k:'İki basamaklıya bölme',f(L){const b=R(11,L>=3?35:20),q=R(4,L>=3?60:20),a=b*q;return NQ(`<span class="big">${F(a)} ÷ ${b} = ?</span>`,q,near(q,[1,-1,10,-10,2]),`${F(a)} ÷ ${b} = ${q}. Kontrol: ${q} × ${b} = ${F(a)}. İpucu: ${b} sayısını onluğa yuvarlayıp tahmin et, sonra kontrol et.`)}},
  bkal:{k:'Kalanlı bölme',f(){const b=R(3,9),q=R(10,60),rem=R(1,b-1),a=b*q+rem;return NQ(`<span class="big">${a} ÷ ${b}</span>Bu bölmede <b>kalan</b> kaçtır?`,rem,[rem+1,rem-1,b,q%10,0].filter(x=>x<b+1),`${b} × ${q} = ${b*q}. ${a} − ${b*q} = ${rem}. Kalan her zaman bölenden (${b}) küçüktür.`)}},
  bbol:{k:'Kalanlı bölme',f(){const b=R(3,9),q=R(10,60),rem=R(1,b-1),a=b*q+rem;return NQ(`<span class="big">${a} ÷ ${b}</span>Bu bölmede <b>bölüm</b> kaçtır?`,q,near(q,[1,-1,10,rem]),`${b} × ${q} = ${b*q}, kalan ${rem}. Bölüm ${q}.`)}},
  /* Kesirler */
@@ -67,6 +69,30 @@ const TIP={
  alan:{k:'Alan',f(){const w=R(3,7),h=R(2,5),cut=Math.random()<.5,cw=cut?R(1,w-2):0,ch=cut?R(1,h-1):0,ans=w*h-cw*ch;return NQ('Boyalı bölgenin alanı kaç birim karedir?',ans,[ans+1,ans-1,2*(w+h),ans+2],`Boyalı kareleri say: ${cut?`${w} × ${h} = ${w*h}, köşeden eksik ${cw*ch} kare, ${w*h} − ${cw*ch} = ${ans}`:`${w} sıra × ${h} = ${ans}`} birim kare.`,gridV(w,h,cw,ch))}},
  zaman:{k:'Zaman ölçme',f(){const ty=pick([['saat','dakika',60],['dakika','saniye',60],['hafta','gün',7],['yıl','ay',12],['gün','saat',24]]),n=R(2,ty[2]===24?4:6),ans=n*ty[2];return NQ(`${n} ${ty[0]} kaç ${ty[1]}?`,ans,[ans+ty[2],ans-ty[2],n*10,n*100],`1 ${ty[0]} = ${ty[2]} ${ty[1]}. ${n} × ${ty[2]} = ${ans} ${ty[1]}.`)}},
  litre:{k:'Sıvı ölçme',f(){const l=R(1,5),m=R(1,9)*100,ans=l*1000+m;return Math.random()<.5?NQ(`${l} L kaç mL?`,l*1000,[l*100,l*10,l*10000],`1 L = 1.000 mL. ${l} L = ${F(l*1000)} mL.`):NQ(`${l} L ${m} mL kaç mL?`,ans,[l*100+m,l+m,ans+1000,l*1000],`1 L = 1.000 mL. ${F(l*1000)} + ${m} = ${F(ans)} mL.`)}},
+
+ ksay:{k:'Kesirler ve sayı doğrusu',f(){const d=pick([2,3,4,5,6,8,10]),n=R(1,d-1);return FQ('Sayı doğrusunda kırmızı nokta hangi kesri gösteriyor?',`${n}/${d}`,[`${d-n}/${d}`,`${n}/${d+1}`,`${n+1}/${d}`,`${d}/${n}`],`0 ile 1 arası ${d} eş parçaya bölünmüş. Nokta ${n}. çizgide: ${n}/${d}.`,numLine(n,d))}},
+ ucgen:{k:'Üçgenler',f(){const kind=pick(['es','ik','ce']);let a,b,c;if(kind==='es'){a=b=c=R(3,12)}else if(kind==='ik'){a=b=R(4,12);c=R(2,a+a-1);if(c===a)c=a>3?a-1:a+1}else{do{a=R(3,12);b=R(3,12);c=R(3,12)}while(a===b||b===c||a===c||a+b<=c||a+c<=b||b+c<=a)}
+  const nm={es:'Eşkenar üçgen',ik:'İkizkenar üçgen',ce:'Çeşitkenar üçgen'}[kind];return TQ('Kenar uzunluklarına göre bu üçgen hangisidir?',nm,['Eşkenar üçgen','İkizkenar üçgen','Çeşitkenar üçgen'],'Üç kenarı eşitse eşkenar, iki kenarı eşitse ikizkenar, hiçbir kenarı eşit değilse çeşitkenar üçgendir.',triV(kind,a,b,c))}},
+ simetri:{k:'Simetri',f(){if(Math.random()<.6){const S1=['A','H','M','O','T','U','V','W','X','Y'],N1=['F','G','J','L','N','P','R','S','Z'],var_=Math.random()<.6,ans=var_?pick(S1):pick(N1),wr=shuf(var_?N1:S1).slice(0,3);
+   return{text:`Hangi harfin <b>dikey simetri doğrusu ${var_?'vardır':'yoktur'}</b>?`,opts:shuf([{h:`<span style="font-size:34px">${ans}</span>`,ok:true}].concat(wr.map(w=>({h:`<span style="font-size:34px">${w}</span>`,ok:false})))),ex:`Harfi ortadan dikey bir çizgiyle katladığını düşün. İki yarısı üst üste geliyorsa simetri doğrusu vardır. ${ans} harfinde ${var_?'var':'yok'}.`,ans}}
+  const sh=pick([['kare',4],['dikdörtgen',2],['eşkenar üçgen',3]]);return NQ(`Bir <b>${sh[0]}</b> kaç tane simetri doğrusuna sahiptir?`,sh[1],[1,2,3,4,0].filter(x=>x!==sh[1]),`${sh[0][0].toLocaleUpperCase('tr')+sh[0].slice(1)} şeklini ${sh[1]} farklı çizgi boyunca katlayınca iki yarısı tam üst üste gelir.`,sh[0]==='kare'?rectV(6,6,'cm',true):sh[0]==='dikdörtgen'?rectV(9,5):poly(3))}},
+ dogru:{k:'Doğru, ışın, doğru parçası',f(){const k=pick(['dogru','isin','parca']),nm={dogru:'Doğru',isin:'Işın',parca:'Doğru parçası'}[k];return TQ('Şekildeki çizgi hangisidir?',nm,['Doğru','Işın','Doğru parçası'],'Doğru iki yönde sonsuza uzanır (iki ucu oklu). Işın bir noktadan başlar, tek yönde uzanır (tek ok). Doğru parçasının iki ucu da noktadır, ölçülebilir.',lineV(k))}},
+ ton:{k:'Kütle ölçme',f(){const ty=pick(['tkg','kgt','gmg']);if(ty==='tkg'){const t=R(2,9);return NQ(`${t} ton kaç kilogramdır?`,t*1000,[t*100,t*10,t*10000],`1 ton = 1.000 kg. ${t} ton = ${F(t*1000)} kg.`)}
+  if(ty==='kgt'){const t=R(2,9);return NQ(`${F(t*1000)} kilogram kaç tondur?`,t,[t*10,t*100,t+1],`1.000 kg = 1 ton. ${F(t*1000)} kg = ${t} ton.`)}
+  const g=R(2,9);return NQ(`${g} gram kaç miligramdır?`,g*1000,[g*100,g*10,g*10000],`1 g = 1.000 mg. ${g} g = ${F(g*1000)} mg.`)}},
+ /* Veri */
+ vgraf:{k:'Sütun grafiği okuma',f(L){const d=veriSet(L),G=d.items,ty=pick(L===1?['enc','kac','enc','kac']:L===2?['kac','fark','enc','top']:['fark','top','fark','kat']);const vis=barV(d);
+  if(ty==='enc'){const big=Math.random()<.6,ans=G.reduce((a,b)=>(big?b.v>a.v:b.v<a.v)?b:a);if(G.filter(x=>x.v===ans.v).length>1)return TIP.vgraf.f(L);return TQ(`Grafiğe göre en ${big?'çok':'az'} hangisi seçilmiş?`,ans.n,G.map(x=>x.n),`Sütunlara bak: en ${big?'uzun':'kısa'} sütun ${ans.n} (${ans.v}).`,vis)}
+  if(ty==='kac'){const x=pick(G);return NQ(`Grafiğe göre <b>${x.n}</b> kaç ${d.birim}?`,x.v,[x.v+d.st,x.v-d.st,x.v+1],`${x.n} sütununun tepesinden soldaki sayılara bak: ${x.v}.`,vis)}
+  if(ty==='top'){const t=G.reduce((a,b)=>a+b.v,0);return NQ(`Grafiğe göre toplam kaç ${d.birim}?`,t,[t+d.st,t-d.st,t+10],`${G.map(x=>x.v).join(' + ')} = ${t}.`,vis)}
+  const[x,y]=shuf(G).slice(0,2);if(x.v===y.v)return TIP.vgraf.f(L);const a=x.v>y.v?x:y,b=x.v>y.v?y:x;
+  if(ty==='kat'&&a.v%b.v===0&&b.v>0&&a.v!==b.v)return NQ(`${a.n} sayısı ${b.n} sayısının kaç katıdır?`,a.v/b.v,[a.v-b.v,a.v/b.v+1,2],`${a.v} ÷ ${b.v} = ${a.v/b.v}.`,vis);
+  return NQ(`${a.n}, ${abl(b.n)} kaç fazla?`,a.v-b.v,[a.v+b.v,a.v-b.v+d.st,a.v],`${a.v} − ${b.v} = ${a.v-b.v}.`,vis)}},
+ vtablo:{k:'Tablo okuma',f(L){const gun=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'],v=gun.map(()=>R(1,L===1?9:L===2?25:60)*(L===3?2:1)),ty=pick(['top','fark','enc']);const vis=`<table class="vtab"><tr><th>Gün</th><th>Okunan sayfa</th></tr>${gun.map((g,i)=>`<tr><td>${g}</td><td>${v[i]}</td></tr>`).join('')}</table>`;
+  if(ty==='top'){const t=v.reduce((a,b)=>a+b,0);return NQ(`${isim()} bu hafta toplam kaç sayfa okumuş?`,t,[t+10,t-10,t+1],`${v.join(' + ')} = ${t} sayfa.`,vis)}
+  if(ty==='enc'){const m=Math.max(...v);if(v.filter(x=>x===m).length>1)return TIP.vtablo.f(L);return TQ('En çok sayfa hangi gün okunmuş?',gun[v.indexOf(m)],gun,`Tablodaki en büyük sayı ${m}, o gün ${gun[v.indexOf(m)]}.`,vis)}
+  const i=R(0,4);let j=R(0,4);if(i===j)j=(i+1)%5;const a=Math.max(v[i],v[j]),b=Math.min(v[i],v[j]);return NQ(`${gun[i]} ve ${gun[j]} günlerinde okunan sayfa sayılarının farkı kaçtır?`,a-b,[a+b,a-b+1,a],`${a} − ${b} = ${a-b}.`,vis)}},
+ vcetele:{k:'Çetele ve sıklık tablosu',f(){const n=R(3,18);return NQ('Çetelede kaç tane işaret var?',n,[n+1,n-1,n+5,n-5],`Her demet 5'tir. ${Math.floor(n/5)} demet = ${Math.floor(n/5)*5}, artı ${n%5} tek çizgi = ${n}.`,cetV(n))}},
  /* Problemler */
  p1:{k:'Toplama problemi',f(){const a=R(120,480),b=R(110,450);return NQ(`Hamamcan sabah ${a} köpük balonu yaptı, öğleden sonra ${b} balon daha yaptı. Toplam kaç balon yaptı?`,a+b,near(a+b,[10,-10,100,-100]),`Toplam için toplarız: ${a} + ${b} = ${a+b}.`)}},
  p2:{k:'Çıkarma problemi',f(){const a=R(400,950),b=R(120,a-100);return NQ(`Bir kütüphanede ${a} kitap vardı. ${b} kitap ödünç verildi. Kaç kitap kaldı?`,a-b,near(a-b,[10,-10,100,-100]),`Kalanı bulmak için çıkarırız: ${a} − ${b} = ${a-b}.`)}},
@@ -81,12 +107,29 @@ const TIP={
  p11:{k:'Kalanlı bölme problemi',f(){const b=R(3,6),q=R(5,12),r=R(1,b-1),a=b*q+r;return NQ(`${a} öğrenci ${b} kişilik sıralara oturacak. Hepsinin oturması için en az kaç sıra gerekir?`,q+1,[q,q+2,r,a-b],`${a} ÷ ${b} = ${q}, kalan ${r}. Artan ${r} öğrenci için bir sıra daha gerekir: ${q} + 1 = ${q+1}.`)}}
 };
 const RG=[[100,899],[1000,8999],[10000,59999]];
+function numLine(n,d){const x0=20,x1=300,w=(x1-x0)/d;let s=`<line x1="${x0}" y1="40" x2="${x1}" y2="40" stroke="#1d2b4f" stroke-width="3"/>`;for(let i=0;i<=d;i++){const x=x0+i*w;s+=`<line x1="${x}" y1="${i%d===0?28:32}" x2="${x}" y2="${i%d===0?52:48}" stroke="#1d2b4f" stroke-width="${i%d===0?3:2}"/>`}
+ s+=`<text x="${x0}" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">0</text><text x="${x1}" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">1</text><circle cx="${x0+n*w}" cy="40" r="8" fill="#e8474b" stroke="#fff" stroke-width="2"/>`;return `<svg class="vis w" viewBox="0 0 320 84">${s}</svg>`}
+function triV(kind,a,b,c){const P=kind==='es'?[[110,18],[30,150],[190,150]]:kind==='ik'?[[110,14],[50,150],[170,150]]:[[70,22],[20,150],[205,150]];const L=[[P[0],P[1],a],[P[0],P[2],b],[P[1],P[2],c]];
+ const t=L.map(([p,q,v])=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,cx=(P[0][0]+P[1][0]+P[2][0])/3,cy=(P[0][1]+P[1][1]+P[2][1])/3,dx=mx-cx,dy=my-cy,l=Math.hypot(dx,dy)||1;return `<text x="${(mx+dx/l*22).toFixed(0)}" y="${(my+dy/l*22+6).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">${v} cm</text>`}).join('');
+ return `<svg class="vis w" viewBox="-30 -10 280 190"><polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#ffe3a1" stroke="#1d2b4f" stroke-width="3.5" stroke-linejoin="round"/>${t}</svg>`}
+function lineV(k){const ar=(x,dir)=>`<path d="M${x} 40 l${-14*dir} -9 M${x} 40 l${-14*dir} 9" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round" fill="none"/>`,pt=(x,l)=>`<circle cx="${x}" cy="40" r="7" fill="#e8474b"/><text x="${x}" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b4f">${l}</text>`;
+ const x0=k==='dogru'?14:60,x1=k==='parca'?260:306;let s=`<line x1="${x0}" y1="40" x2="${x1}" y2="40" stroke="#1d2b4f" stroke-width="4"/>`;
+ if(k==='dogru')s+=ar(x0,-1)+ar(x1,1)+pt(110,'A')+pt(220,'B');else if(k==='isin')s+=pt(60,'A')+pt(190,'B')+ar(x1,1);else s+=pt(60,'A')+pt(260,'B');return `<svg class="vis w" viewBox="0 0 320 84">${s}</svg>`}
+const VERI=[['En sevilen meyve','kişi',['Elma','Muz','Çilek','Kiraz']],['Sınıfın evcil hayvanları','öğrenci',['Kedi','Köpek','Kuş','Balık']],['Hamamcan\'ın köpükleri','köpük',['Mavi','Pembe','Sarı','Yeşil']],['En sevilen spor','kişi',['Futbol','Basketbol','Yüzme','Voleybol']]];
+function veriSet(L){const[b,birim,ns]=pick(VERI),st=L===1?1:L===2?2:5,mx=L===1?8:8;return{baslik:b,birim,st,items:ns.map(n=>({n,v:R(1,mx)*st}))}}
+function barV(d){const W=300,H=190,l=38,t=26,bw=40,mx=Math.max(...d.items.map(x=>x.v)),top=Math.ceil((mx+d.st)/d.st)*d.st,sc=(H-t-34)/top,y0=H-34;let s=`<text x="${W/2}" y="16" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2b4f">${d.baslik}</text>`;
+ const lab=top/d.st>10?2:1;for(let v=0;v<=top;v+=d.st){const y=y0-v*sc;s+=`<line x1="${l}" y1="${y.toFixed(1)}" x2="${W-6}" y2="${y.toFixed(1)}" stroke="#d5e2ec" stroke-width="1"/>`;if((v/d.st)%lab===0)s+=`<text x="${l-6}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="#1d2b4f">${v}</text>`}
+ const gap=(W-l-10-bw*d.items.length)/(d.items.length+1);d.items.forEach((x,i)=>{const X=l+gap+(bw+gap)*i,h=x.v*sc;s+=`<rect x="${X.toFixed(1)}" y="${(y0-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4" fill="#2a9df4"/><text x="${(X+bw/2).toFixed(1)}" y="${y0+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#1d2b4f">${x.n}</text>`});
+ s+=`<line x1="${l}" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="#1d2b4f" stroke-width="2"/><line x1="${l}" y1="${t-4}" x2="${l}" y2="${y0}" stroke="#1d2b4f" stroke-width="2"/>`;return `<svg class="vis w" viewBox="0 0 ${W} ${H}">${s}</svg>`}
+const abl=n=>{const v=(n.toLocaleLowerCase('tr').match(/[aeıioöuü]/g)||['e']).pop(),bk='aıou'.includes(v),hard=/[fstkçşhp]$/i.test(n);return n+"'"+(hard?'t':'d')+(bk?'an':'en')};
+function cetV(n){let s='',x=12;for(let g=0;g<Math.ceil(n/5);g++){const k=Math.min(5,n-g*5);for(let i=0;i<Math.min(k,4);i++)s+=`<line x1="${x+i*11}" y1="14" x2="${x+i*11}" y2="62" stroke="#1d2b4f" stroke-width="4" stroke-linecap="round"/>`;if(k===5)s+=`<line x1="${x-6}" y1="52" x2="${x+40}" y2="22" stroke="#e8474b" stroke-width="4" stroke-linecap="round"/>`;x+=62}return `<svg class="vis w" viewBox="0 0 ${Math.max(x,120)} 76">${s}</svg>`}
 function carp(t,a,b){const ans=a*b;let ex;
  if(t==='tab')ex=`Çarpım tablosu: ${a} × ${b} = ${ans}. ${b} tane ${a} topla: ${Array(b).fill(a).join('+')} = ${ans}`;
- else if(t==='on')ex=`${b} ile çarparken sayının sağına ${b===10?'bir':'iki'} sıfır ekleriz: ${a} × ${b} = ${F(ans)}.`;
+ else if(t==='on')ex=`${F(b)} ile çarparken sayının sağına ${SIF[b]} sıfır ekleriz: ${a} × ${F(b)} = ${F(ans)}.`;
  else if(t==='ikiiki'){const tt=Math.floor(b/10)*10,o=b%10;ex=`${a} × ${b} = ${a} × ${tt} + ${a} × ${o} = ${F(a*tt)} + ${F(a*o)} = ${F(ans)}`}
  else{const s=String(a);const parts=s.split('').map((c,i)=>+c*10**(s.length-1-i)).filter(x=>x);ex=parts.length<2?`${a} × ${b} = ${F(ans)}. İpucu: önce ${a/10} × ${b} = ${a/10*b}, sonra sağına bir sıfır ekle.`:`${F(a)} × ${b} = ${parts.map(p=>`${p} × ${b}`).join(' + ')} = ${parts.map(p=>F(p*b)).join(' + ')} = ${F(ans)}`}
- return NQ(`<span class="big">${F(a)} × ${b} = ?</span>`,ans,near(ans,[a,-a,b,-b,10,-10]),ex)}
+ return NQ(`<span class="big">${F(a)} × ${F(b)} = ?</span>`,ans,near(ans,[a,-a,b,-b,10,-10]),ex)}
+const SIF={10:'bir',100:'iki',1000:'üç'};
 const ADLAR=['Demir','Elif','Mert','Zeynep','Can','Ayşe','Ali'];
 const isim=()=>{const a=pick(ADLAR);return a==='Demir'?nm():a};
 /* elle yazılmış soru (icerik.js > sabitSorular) */

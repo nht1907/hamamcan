@@ -44,7 +44,7 @@ const wOpen=w=>S.unlockAll||w===0||(S.stars[sk(w-1,1)]||0)>0;
 const lOpen=(w,l)=>wOpen(w)&&(S.unlockAll||l===1||(S.stars[sk(w,l-1)]||0)>0);
 const wDone=w=>W[w].lv.every((_,i)=>(S.stars[sk(w,i+1)]||0)>0);
 
-function home(){$('#heroBig').innerHTML=hc('happy');$('#hello').textContent=`Merhaba ${S.name||'Demir'}! ★ ${totalStars()} yıldız`;$('#bInst').hidden=!DP;scr('home')}
+function home(){$('#heroBig').innerHTML=hc('happy');$('#hello').textContent=`Merhaba ${S.name||'Demir'}! ★ ${totalStars()} yıldız`+(rozet()?` · ${rozet()} rozet`:'');$('#hOdul').innerHTML=odulBanner();$('#bInst').hidden=!DP;scr('home')}
 
 let ST={list:[],i:0,done:null};
 function story(list,done){if(!list.length)return done();ST={list,i:0,done};drawStory();scr('story')}
@@ -53,13 +53,14 @@ $('#stNext').onclick=()=>{snd('ok');if(ST.i<ST.list.length-1){ST.i++;drawStory()
 
 function compass(){const n=W.length;let s='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2,r=48,c=55;s+=`<path d="M${c},${c}L${(c+r*Math.cos(a0)).toFixed(1)},${(c+r*Math.sin(a0)).toFixed(1)}A${r},${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(1)},${(c+r*Math.sin(a1)).toFixed(1)}Z" fill="${wDone(i)?W[i].c:'#e6edf2'}" stroke="#fff" stroke-width="3"/>`}
  return `<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="53" fill="#fff" stroke="#c99400" stroke-width="4"/>${s}<path d="M55 18 L62 55 L55 92 L48 55Z" fill="#1d2b4f"/><path d="M55 18 L62 55 L48 55Z" fill="#e8474b"/><circle cx="55" cy="55" r="6" fill="#ffc83d" stroke="#1d2b4f" stroke-width="2"/></svg>`}
-function map(){const ts=totalStars(),pieces=W.filter((_,i)=>wDone(i)).length;$('#mStars').textContent=ts;$('#mMax').textContent=MAXSTARS();$('#mScore').textContent=F(S.score)+' puan';$('#compass').innerHTML=compass();
+function map(){odulKontrol();const ts=totalStars(),pieces=W.filter((_,i)=>wDone(i)).length;$('#mStars').textContent=ts;$('#mMax').textContent=MAXSTARS();$('#mScore').textContent=F(S.score)+' puan';$('#compass').innerHTML=compass();
  $('#mInfo').textContent=pieces===W.length?'Pusula tamamlandı! Şimdi 3 yıldız avı!':`${pieces} / ${W.length} parça bulundu. Bir bölgenin bütün bölümlerini geçince parça senin!`;
  $('#ward').innerHTML=ACCS.map(([k,l,need])=>`<button data-acc="${k}" class="${S.acc===k?'on':''}" ${ts<need?'disabled':''}>${l}${ts<need?` (${need}★)`:''}</button>`).join('');
- $('#worlds').innerHTML=W.map((w,i)=>{const op=wOpen(i);return `<div class="world ${op?'':'lock'}" style="--c:${w.c}">${wDone(i)?'<span class="piece">Parça ✓</span>':''}<div class="wico">${w.icon}</div><div><h3>${i+1}. ${w.name}</h3><div class="tp">${w.topic}</div><div class="lvls">${w.lv.map((_,j)=>{const l=j+1,st=S.stars[sk(i,l)]||0,o=lOpen(i,l);return `<button class="lv" data-w="${i}" data-l="${l}" ${o?'':'disabled'} aria-label="Bölüm ${l}">${o?l:'🔒'}<small>${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`}).join('')}</div></div></div>`}).join('');
+ $('#worlds').innerHTML=W.map((w,i)=>{const op=wOpen(i);return `<div class="world ${op?'':'lock'}" style="--c:${w.c}">${wDone(i)?'<span class="piece">Parça ✓</span>':''}<div class="wico">${w.icon}</div><div><h3>${i+1}. ${w.name}</h3><div class="tp">${w.topic}</div><div class="lvls">${w.lv.map((_,j)=>{const l=j+1,st=S.stars[sk(i,l)]||0,o=lOpen(i,l);return `<button class="lv" data-w="${i}" data-l="${l}" ${o?'':'disabled'} aria-label="Bölüm ${l}">${o?l:'🔒'}<small>${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`}).join('')}</div></div></div>`+DUR.filter(d=>d.sonra===i).map(durakKart).join('')}).join('');
+ $('#mOdul').innerHTML=odulBanner();
  scr('map')}
 $('#ward').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.acc=b.dataset.acc;save();snd('ok');map()};
-$('#worlds').onclick=e=>{const b=e.target.closest('.lv');if(!b||b.disabled)return;const w=+b.dataset.w,l=+b.dataset.l;snd('ok');
+$('#worlds').onclick=e=>{const dk=e.target.closest('.durak');if(dk&&!dk.disabled)return durakAc(dk.dataset.d);const b=e.target.closest('.lv');if(!b||b.disabled)return;const w=+b.dataset.w,l=+b.dataset.l;snd('ok');
  if(!S.seen.w[w]){S.seen.w[w]=1;save();dialog(`<div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center"><div class="chr">${hc('wow')}</div><div><h2>${W[w].name}</h2><p>${tpl(W[w].intro)}</p></div></div><div class="homebtns"><button class="btn" id="dGo">Başla!</button></div>`);$('#dGo').onclick=()=>{closeDlg();startLevel(w,l)}}
  else startLevel(w,l)};
 
@@ -102,7 +103,7 @@ function finish(){const pass=P.hearts>0,stars=pass?Math.max(1,3-P.wrong):0,key=s
  $('#rP').innerHTML=!pass?`<b>Hamamcan:</b> “Üzülme ${nm()}! Hamamböcekleri asla pes etmez. Bir daha deneyelim!”`:`${P.score} puan kazandın.`+(newPiece?` <b>Bir pusula parçası buldun!</b><br><b>Hamamcan:</b> ${tpl(W[P.w].done)}`:stars===3?' <b>Hamamcan:</b> “Üç yıldız! Antenlerim gururdan dimdik!”':'')+(stars<3?' 3 yıldız için tekrar deneyebilirsin.':'');
  const hasNext=pass&&P.l<NL(P.w);
  $('#rBtns').innerHTML=`<button class="btn b2" id="rMap">Harita</button><button class="btn ${hasNext?'b2':''}" id="rAgain">Tekrar oyna</button>${hasNext?'<button class="btn" id="rNext">Sonraki bölüm</button>':''}`;
- $('#rMap').onclick=()=>{if(allNow&&!allBefore&&!S.seen.end){S.seen.end=true;save();story(ENDING(),map)}else map()};
+ $('#rMap').onclick=()=>{const yeni=odulKontrol();if(allNow&&!allBefore&&!S.seen.end){S.seen.end=true;save();story(ENDING(),()=>odulEkrani(map))}else if(yeni)odulEkrani(map);else map()};
  $('#rAgain').onclick=()=>startLevel(P.w,P.l);
  if(hasNext)$('#rNext').onclick=()=>startLevel(P.w,P.l+1);
  snd(pass?'win':'no');scr('res')}

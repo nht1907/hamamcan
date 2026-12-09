@@ -2,7 +2,7 @@ import re,os,sys
 S='src/'
 r=lambda f:open(S+f,encoding='utf-8').read()
 head=r('head.html').replace("internetsiz çalışan bir matematik macera oyunu.","internetsiz çalışan bir matematik macera oyunu. Ebeveyn için PIN korumalı ilerleme paneli de vardır.")
-js=r('part_head.js')+r('part_poss.js')+r('part_gen.js')+r('part_main.js')+r('part_panel.js')+'\nhome();\n}\n'
+js=r('part_head.js')+r('part_poss.js')+r('part_gen.js')+r('part_main.js')+r('part_panel.js')+r('part_durak.js')+'\nhome();\n}\n'
 def page(pwa):
     h=head
     if pwa:
