@@ -44,7 +44,7 @@ const wOpen=w=>S.unlockAll||w===0||(S.stars[sk(w-1,1)]||0)>0;
 const lOpen=(w,l)=>wOpen(w)&&(S.unlockAll||l===1||(S.stars[sk(w,l-1)]||0)>0);
 const wDone=w=>W[w].lv.every((_,i)=>(S.stars[sk(w,i+1)]||0)>0);
 
-function home(){$('#heroBig').innerHTML=hc('happy');$('#hello').textContent=`Merhaba ${S.name||'Demir'}! ★ ${totalStars()} yıldız`+(rozet()?` · ${rozet()} rozet`:'');$('#hOdul').innerHTML=odulBanner();$('#bInst').hidden=!DP;scr('home')}
+function home(){$('#heroBig').innerHTML=hc('happy');$('#hello').textContent=`Merhaba ${S.name||'Demir'}! ★ ${totalStars()} yıldız`+(rozet()?` · ${rozet()} rozet`:'');$('#hOdul').innerHTML=mesajSerit()+odulBanner();const hm=document.getElementById('hMsj');if(hm)hm.onclick=()=>{GV._okunan=0;mesajKontrol()};setTimeout(mesajKontrol,400);$('#bInst').hidden=!DP;scr('home')}
 
 let ST={list:[],i:0,done:null};
 function story(list,done){if(!list.length)return done();ST={list,i:0,done};drawStory();scr('story')}
@@ -77,7 +77,7 @@ function startLevel(w,l){LV=l;const qs=buildQs(w,l);if(!qs.length){dialog('<h2>B
  P={w,l,qs,n:qs.length,i:0,hearts:3,wrong:0,score:0,streak:0,locked:false};sesStart();document.documentElement.style.setProperty('--wc',W[w].c);scr('play');showQ()}
 function hud(){$('#hearts').innerHTML=[0,1,2].map(i=>heart(i<P.hearts)).join('');$('#pBar').style.width=(P.i/P.n*100)+'%';$('#pScore').textContent=P.score+' puan'}
 function say(t,cls='',mood='happy'){$('#bub').className='bub '+cls;$('#bub').innerHTML=t;$('#pChr').innerHTML=hc(mood)}
-function showQ(){const q=P.qs[P.i];P.locked=false;P.inp='';P.t0=Date.now();hud();say(P.i===0?`${W[P.w].name}, Bölüm ${P.l}. “Hadi ${nm()}, gösterelim şu Bulut'a!”`:`Soru ${P.i+1} / ${P.n}`+(Math.random()<.5?'<br>'+pick(QUIP()):''));
+function showQ(){const q=P.qs[P.i];P.locked=false;P.inp='';P.t0=Date.now();hud();const sv=P.i>0&&Math.random()<.14?sevgiSoz():'';say(P.i===0?`${W[P.w].name}, Bölüm ${P.l}. “Hadi ${nm()}, gösterelim şu Bulut'a!”`:`Soru ${P.i+1} / ${P.n}`+(sv?'<br>'+sv:Math.random()<.5?'<br>'+pick(QUIP()):''));
  $('#qt').innerHTML=q.text;$('#qv').innerHTML=q.vis||'';$('#pNext').hidden=true;
  if(q.input){$('#ans').innerHTML=`<div class="kp"><div class="disp" id="disp">?</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="d" aria-label="Sil">⌫</button><button data-k="0">0</button><button class="go" data-k="ok" aria-label="Tamam">✓</button></div></div>`}
  else $('#ans').innerHTML=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${o.c||''}" data-i="${i}">${o.h}</button>`).join('')}</div>`}
@@ -100,7 +100,7 @@ function finish(){const pass=P.hearts>0,stars=pass?Math.max(1,3-P.wrong):0,key=s
  $('#rStars').innerHTML=[0,1,2].map(i=>starSvg(i<stars)).join('');
  $('#rH').textContent=!pass?'Canlar bitti!':stars===3?'Mükemmel!':stars===2?'Çok iyi!':'Bölüm geçildi!';
  $('#rChr').innerHTML=hc(pass?(stars===3?'wow':'happy'):'sad');
- $('#rP').innerHTML=!pass?`<b>Hamamcan:</b> “Üzülme ${nm()}! Hamamböcekleri asla pes etmez. Bir daha deneyelim!”`:`${P.score} puan kazandın.`+(newPiece?` <b>Bir pusula parçası buldun!</b><br><b>Hamamcan:</b> ${tpl(W[P.w].done)}`:stars===3?' <b>Hamamcan:</b> “Üç yıldız! Antenlerim gururdan dimdik!”':'')+(stars<3?' 3 yıldız için tekrar deneyebilirsin.':'');
+ const svr=sevgiSoz();$('#rP').innerHTML=!pass?`<b>Hamamcan:</b> “Üzülme ${nm()}! Hamamböcekleri asla pes etmez. Bir daha deneyelim!”`+(svr?`<br><br>${svr}`:''):`${P.score} puan kazandın.`+(newPiece?` <b>Bir pusula parçası buldun!</b><br><b>Hamamcan:</b> ${tpl(W[P.w].done)}`:stars===3?' <b>Hamamcan:</b> “Üç yıldız! Antenlerim gururdan dimdik!”':'')+(stars<3?' 3 yıldız için tekrar deneyebilirsin.':'');
  const hasNext=pass&&P.l<NL(P.w);
  $('#rBtns').innerHTML=`<button class="btn b2" id="rMap">Harita</button><button class="btn ${hasNext?'b2':''}" id="rAgain">Tekrar oyna</button>${hasNext?'<button class="btn" id="rNext">Sonraki bölüm</button>':''}`;
  $('#rMap').onclick=()=>{const yeni=odulKontrol();if(allNow&&!allBefore&&!S.seen.end){S.seen.end=true;save();story(ENDING(),()=>odulEkrani(map))}else if(yeni)odulEkrani(map);else map()};
@@ -113,12 +113,14 @@ function dialog(html,after){$('#box').innerHTML=html;$('#dlg').classList.add('on
 function closeDlg(){$('#dlg').classList.remove('on')}
 $('#dlg').onclick=e=>{if(e.target.id==='dlg')closeDlg()};
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const isHW=()=>/huawei|harmony|hmscore|honor/i.test(navigator.userAgent);
+const kurIpucu=()=>isIOS()?'Safari’de Paylaş düğmesine dokun, “Ana Ekrana Ekle”yi seç.':isHW()?'Huawei Tarayıcı menüsünden (⋮ ya da ≡) “Ana ekrana ekle” ya da “Masaüstüne ekle”yi seç.':'Chrome menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function settings(){dialog(`<h2>Ayarlar</h2>
  <div class="row"><label for="sName"><b>Oyuncunun adı</b></label><input id="sName" maxlength="14" value="${esc(S.name)}"></div>
  <div class="row"><b>Ses</b><button class="sw ${S.sound?'on':''}" id="sSnd" aria-label="Ses"></button></div>
  <p class="note">Bölüm kilitlerini açma ve ilerlemeyi sıfırlama artık Ebeveyn Paneli'nde.</p>
- ${isStandalone()?'':`<p class="note"><b>Uygulama gibi kullanmak için:</b> ${isIOS()?'Safari’de alttaki Paylaş düğmesine dokun, “Ana Ekrana Ekle”yi seç.':'Chrome menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.'}</p>`}
+ ${isStandalone()?'':`<p class="note"><b>Uygulama gibi kullanmak için:</b> ${kurIpucu()}</p>`}
  <p class="note">Oyun internetsiz çalışır ve ilerleme bu cihazda saklanır. Hamamcan çizimi bu oyun için özel olarak elle çizilmiştir. Sürüm ${esc(CON.surum||'')}</p>
  <div class="homebtns"><button class="btn" id="sOk">Tamam</button></div>`,()=>{
   $('#sSnd').onclick=e=>{S.sound=!S.sound;e.target.classList.toggle('on',S.sound);save();snd('ok')};

@@ -48,7 +48,7 @@
               p11 (kalanlı bölme problemi)
    ===================================================================== */
 window.HAMAMCAN_ICERIK = {
-  surum: '2.1',
+  surum: '2.2',
   tarih: '2026-12-09',
 
   bolgeler: [
@@ -171,6 +171,21 @@ window.HAMAMCAN_ICERIK = {
     acik: true,
     hedef: 'Pusulayı tamamlarsan 200 TL\'lik PUBG ödülü seni bekliyor!',
     kazandi: 'Tebrikler {ad}! Pusulayı tamamladın ve 200 TL\'lik PUBG ödülünü kazandın. Bu ekranı babana göster!'
+  },
+
+  /* SEVGİ MESAJLARI: oyun sırasında ara sıra Hamamcan'ın balonunda "Babandan: ..." diye çıkar.
+     Ebeveyn Paneli'nden değiştirilebilir ya da kapatılabilir. */
+  sevgi: {
+    acik: true,
+    kimden: 'Babandan',
+    liste: [
+      'Seni çok seviyorum, seninle gurur duyuyorum!',
+      'Yanlış yapmak öğrenmenin parçası. Devam et şampiyon!',
+      'Bugün de harika çalışıyorsun, aferin sana!',
+      'Akşam bana hangi soruyu çözdüğünü anlat, merak ediyorum.',
+      'Sen pes etmeyen bir çocuksun, bunu biliyorum.',
+      'Her doğru cevap seni biraz daha güçlendiriyor!'
+    ]
   },
 
   /* ARA DURAKLAR: haritada bölgelerin arasında görünür, zorunlu değildir.

@@ -18,22 +18,22 @@ async function bulutGonder(keep){if(!bulutVar()||!B.aile||syncing||!navigator.on
   K.c.filter(r=>r.t>B.cSon).forEach(r=>{const v=Object.assign({},r);if(v.q)v.q=anon(v.q);rows.push({tur:'c',anahtar:dev+'-'+r.t,veri:v})});
   K.o.filter(o=>o.son>B.oSon-60000).forEach(o=>rows.push({tur:'o',anahtar:dev+'-'+o.id,veri:o}));
   Object.keys(GUN).filter(g=>!B.son||g>=dkey(B.son-3*864e5)).forEach(g=>rows.push({tur:'g',anahtar:dev+'-'+g,veri:{g,sn:GUN[g]}}));
-  rows.push({tur:'i',anahtar:dev,veri:{stars:S.stars,score:S.score,surum:CON.surum||'',t:Date.now(),odul:GV._odul||null}});
+  rows.push({tur:'i',anahtar:dev,veri:{stars:S.stars,score:S.score,surum:CON.surum||'',t:Date.now(),odul:GV._odul||null,okunan:GV._okunan||0}});
   Object.keys(GV).filter(k=>k[0]!=='_'&&(GV[k].t||0)>B.oSon-60000).forEach(k=>{const v=Object.assign({},GV[k]);if(v.cevap)v.cevap=v.cevap.map(anon);rows.push({tur:'i',anahtar:dev+'-g-'+k,veri:Object.assign(v,{id:k})})});
   if(VA.t&&VA.t>(B.vPush||0))rows.push({tur:'i',anahtar:'veli',veri:VA});
-  const maxC=K.c.reduce((m,r)=>Math.max(m,r.t),B.cSon),now=Date.now();
+  let yeniV=false;const maxC=K.c.reduce((m,r)=>Math.max(m,r.t),B.cSon),now=Date.now();
   for(let i=0;i<rows.length;i+=400)await rpc('hc_yaz',{p_aile:B.aile,p_satirlar:rows.slice(i,i+400)},keep);
   B.cSon=maxC;B.oSon=now;B.son=now;B.hata='';if(VA.t)B.vPush=VA.t;
-  const gel=await rpc('hc_oku',{p_aile:B.aile,p_sonra:B.vSon||'1970-01-01T00:00:00Z'});gel.forEach(x=>{if(x.guncel>(B.vSon||''))B.vSon=x.guncel;if(x.tur==='i'&&x.anahtar==='veli'&&x.veri&&(x.veri.t||0)>VA.t){VA=vNorm(x.veri);saveV();B.vPush=VA.t}})}
+  const gel=await rpc('hc_oku',{p_aile:B.aile,p_sonra:B.vSon||'1970-01-01T00:00:00Z'});gel.forEach(x=>{if(x.guncel>(B.vSon||''))B.vSon=x.guncel;if(x.tur==='i'&&x.anahtar==='veli'&&x.veri&&(x.veri.t||0)>VA.t){VA=vNorm(x.veri);saveV();B.vPush=VA.t;yeniV=true}});if(yeniV&&$('#home').classList.contains('on'))home()}
  catch(e){B.hata=String(e.message||e).slice(0,140)}
  finally{saveB();syncing=false}}
 async function bulutCek(){if(!bulutVar()||!IZ.aile)return;let n=0;
  for(let g=0;g<40;g++){const r=await rpc('hc_oku',{p_aile:IZ.aile,p_sonra:IZ.son});r.forEach(x=>{IZ.rows[x.tur+'|'+x.anahtar]=x.veri;if(x.guncel>IZ.son)IZ.son=x.guncel});n+=r.length;if(r.length<5000)break}
  IZ.cekildi=Date.now();saveIZ();return n}
 function bulutVeri(){const c=[],o=[],gun={},G={};let ilr={stars:{},score:0,t:0},V=vDef();
- for(const[k,v]of Object.entries(IZ.rows)){const[t,an]=k.split('|');if(t==='c')c.push(v);else if(t==='o')o.push(v);else if(t==='g')gun[v.g]=(gun[v.g]||0)+v.sn;else if(t==='i'&&an==='veli')V=vNorm(v);else if(t==='i'&&an.includes('-g-')){if(!G[v.id]||(v.t||0)>(G[v.id].t||0))G[v.id]=v}else if(t==='i'){if(v.odul&&v.odul.kazandi&&!(G._odul&&G._odul.kazandi<=v.odul.kazandi))G._odul=v.odul;for(const[s,n]of Object.entries(v.stars||{}))ilr.stars[s]=Math.max(ilr.stars[s]||0,n);ilr.score=Math.max(ilr.score,v.score||0);ilr.t=Math.max(ilr.t,v.t||0)}}
+ for(const[k,v]of Object.entries(IZ.rows)){const[t,an]=k.split('|');if(t==='c')c.push(v);else if(t==='o')o.push(v);else if(t==='g')gun[v.g]=(gun[v.g]||0)+v.sn;else if(t==='i'&&an==='veli')V=vNorm(v);else if(t==='i'&&an.includes('-g-')){if(!G[v.id]||(v.t||0)>(G[v.id].t||0))G[v.id]=v}else if(t==='i'){G._okunan=Math.max(G._okunan||0,v.okunan||0);if(v.odul&&v.odul.kazandi&&!(G._odul&&G._odul.kazandi<=v.odul.kazandi))G._odul=v.odul;for(const[s,n]of Object.entries(v.stars||{}))ilr.stars[s]=Math.max(ilr.stars[s]||0,n);ilr.score=Math.max(ilr.score,v.score||0);ilr.t=Math.max(ilr.t,v.t||0)}}
  c.sort((a,b)=>a.t-b.t);o.sort((a,b)=>a.bas-b.bas);return{c,o,gun,ilr,G,V}}
-if(bulutVar()){addEventListener('online',()=>bulutGonder());setInterval(()=>bulutGonder(),120000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bulutGonder(true)});setTimeout(()=>bulutGonder(),3000)}
+if(bulutVar()){addEventListener('online',()=>bulutGonder());setInterval(()=>bulutGonder(),120000);document.addEventListener('visibilitychange',()=>{bulutGonder(document.visibilityState==='hidden')});setTimeout(()=>bulutGonder(),3000)}
 
 /* ---------- ebeveyn paneli ---------- */
 const hsh=s=>{let h=5381;for(const ch of 'hc:'+s)h=(h*33+ch.charCodeAt(0))>>>0;return h.toString(36)};
@@ -81,6 +81,7 @@ function veli(){const D=veriAl(),A=analiz(D,VP.ara),bulutAc=bulutVar()&&IZ.aile;
   <div class="days">${A.gunler.map(g=>{const s=D.gun[g]||0,h=Math.round(s/maxG*100),lab=g===A.bug||s===maxG&&s>0;return `<div class="day" title="${gunAd(g)}: ${sure(s)}, ${A.qd[g]||0} soru"><span class="dv">${lab&&s?sure(s):''}</span><i style="height:${Math.max(h,s?4:0)}%"></i><small>${+g.slice(8)}</small></div>`}).join('')}</div>
   <p class="note">Çubuğun üstüne dokunun ya da gelin: gün, süre ve soru sayısı.</p></div>
  <div class="vcard"><h3>Zayıf konular</h3>${oneri?`<ul class="tips">${oneri}</ul>`:`<p class="note">${A.top<10?'Değerlendirme için biraz daha soru çözülmeli.':'Şu an %70\'in altında kalan konu yok. Harika!'}</p>`}</div>
+ ${mesajKart(D)}
  ${odulKart(D)}
  ${gorevKart(D)}
  <div class="vcard"><h3>Konu bazında başarı</h3>${A.konular.length?`<div class="topics">${A.konular.map(z=>{const p=Math.round(z.p*100),cls=z.n>=5&&z.p<.7?'low':p>=85?'hi':'';return `<div class="tr"><span class="tk">${esc(z.k)}${cls==='low'?' <em>zayıf</em>':''}</span><span class="tb"><i class="${cls}" style="width:${p}%"></i></span><span class="tv">%${p}</span><span class="tn">${z.d}/${z.n} · ${z.ort.toFixed(0)} sn</span></div>`}).join('')}</div><p class="note">Yüzde: doğru oranı. Sağda: doğru/toplam soru ve soru başına ortalama süre.</p>`:'<p class="note">Bu aralıkta çözülmüş soru yok.</p>'}</div>
@@ -95,10 +96,20 @@ function veli(){const D=veriAl(),A=analiz(D,VP.ara),bulutAc=bulutVar()&&IZ.aile;
   <div class="row"><div><b>İlerlemeyi sıfırla</b><div class="note">Yıldızlar ve puanlar silinir, kayıtlar kalır.</div></div><button class="btn sm b2" id="vReset">Sıfırla</button></div>
   <div class="row"><div><b>Kayıtları sil</b><div class="note">Bu cihazdaki soru ve oturum kayıtları silinir.</div></div><button class="btn sm b2" id="vDel">Sil</button></div>
   <div class="row"><div><b>PIN'i değiştir</b></div><button class="btn sm b2" id="vPin">Değiştir</button></div>
-  ${isStandalone()?'':`<div class="row"><div><b>Uygulama olarak kur</b><div class="note">${isIOS()?'Safari’de Paylaş düğmesi, sonra “Ana Ekrana Ekle”.':'Chrome menüsü (⋮), sonra “Ana ekrana ekle” ya da “Uygulamayı yükle”.'}</div></div></div>`}
+  ${isStandalone()?'':`<div class="row"><div><b>Uygulama olarak kur</b><div class="note">${kurIpucu()}</div></div></div>`}
   ${K.ev.length?`<details><summary>Olaylar (${K.ev.length})</summary><ul class="note">${K.ev.slice(-20).reverse().map(e=>`<li>${tarih(e.t)}: ${esc(e.e)}</li>`).join('')}</ul></details>`:''}
   <p class="note">Sürüm ${esc(CON.surum||'')} · ${F(K.c.length)} soru kaydı${kayitHata?' · <b>Uyarı: cihaz hafızası dolu, kayıt yazılamadı</b>':''}</p></div>`;
  vBind(D,A);scr('veli')}
+function mesajKart(D){const V=D.V,ok=D.G._okunan||0;
+ return `<div class="vcard"><h3>Demir'e mesaj gönder</h3><p class="note">Demir uygulamayı açınca Hamamcan bu mesajı gösterir. ${D.kaynak==='bulut'?'Mesaj buluttan gider; Demir\'in cihazı internete bağlanınca ulaşır.':'Bu cihazdan yazılan mesaj burada hemen görünür.'}</p>
+ <label class="gl"><span>Mesajın</span><textarea id="msMetin" rows="2" maxlength="200" placeholder="Örn: Seni çok seviyorum, akşam birlikte kitap okuyalım!"></textarea></label>
+ <div class="vbtns"><button class="btn sm" id="msGonder">Gönder</button></div><p class="note" id="msMsg"></p>
+ ${V.mesajlar.length?`<ul class="wrongs">${V.mesajlar.slice(0,5).map(m=>`<li><div>${esc(m.metin)}</div><small>${tarih(m.t)} · ${ok>=m.t?'<b>Okundu ✓</b>':'Henüz okunmadı'}</small></li>`).join('')}</ul>`:''}
+ <h3 style="margin-top:14px">Oyun içi sevgi mesajları</h3>
+ <div class="row"><div><b>Ara sıra göster</b><div class="note">Soru aralarında ve "canlar bitti" ekranında rastgele çıkar.</div></div><button class="sw ${V.sevgi.acik?'on':''}" id="svAcik" aria-label="Sevgi mesajları"></button></div>
+ <label class="gl"><span>Kimden (balonda görünen ad)</span><input id="svKim" maxlength="20" value="${esc(V.sevgi.kimden)}"></label>
+ <label class="gl"><span>Mesajlar (her satıra bir tane)</span><textarea id="svListe" rows="6" maxlength="1500">${esc(V.sevgi.liste.join('\n'))}</textarea></label>
+ <div class="vbtns"><button class="btn sm b3" id="svKaydet">Kaydet</button></div><p class="note" id="svMsg"></p></div>`}
 function odulKart(D){const o=D.V.odul,kz=D.G._odul&&D.G._odul.kazandi,n=W.filter((_,i)=>(D.stars[sk(i,1)]||0)>0&&W[i].lv.every((_,j)=>(D.stars[sk(i,j+1)]||0)>0)).length;
  return `<div class="vcard"><h3>Aile ödülü</h3>
  <div class="row"><div><b>Ödül gösterilsin</b><div class="note">Ana sayfada hedef olarak, oyun bitince kutlama ekranında görünür.</div></div><button class="sw ${o.acik?'on':''}" id="oAcik" aria-label="Ödül açık"></button></div>
@@ -143,6 +154,9 @@ function vBind(D,A){
   if(x==='rapor'){const t=rapor(D,A);try{if(navigator.share){await navigator.share({title:'Hamamcan raporu',text:t});return msg('Paylaşıldı.')}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);msg('Rapor panoya kopyalandı, WhatsApp\'a yapıştırabilirsiniz.')}catch(e){msg(t)}}
   if(x==='kopya'){const t=rapor(D,A);try{await navigator.clipboard.writeText(t);msg('Rapor panoya kopyalandı.')}catch(e){msg(t)}}});
  const m2=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+ $('#msGonder').onclick=async()=>{const t=$('#msMetin').value.trim();if(!t)return m2('msMsg','Önce mesajı yazın.');const r=await veliKaydet(D,V=>{V.mesajlar.unshift({t:Date.now(),metin:t.slice(0,200)});V.mesajlar=V.mesajlar.slice(0,10)});veli();m2('msMsg',r)};
+ $('#svAcik').onclick=async e=>{const on=!D.V.sevgi.acik;e.target.classList.toggle('on',on);await veliKaydet(D,V=>{V.sevgi.acik=on});veli()};
+ $('#svKaydet').onclick=async()=>{const k=$('#svKim').value.trim()||'Babandan',L=$('#svListe').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30);m2('svMsg',await veliKaydet(D,V=>{V.sevgi.kimden=k;V.sevgi.liste=L}))};
  $('#oAcik').onclick=async e=>{const on=!D.V.odul.acik;e.target.classList.toggle('on',on);m2('oMsg',await veliKaydet(D,V=>{V.odul.acik=on}));veli()};
  $('#oKaydet').onclick=async()=>{const h=$('#oHedef').value.trim(),k=$('#oKaz').value.trim();m2('oMsg',await veliKaydet(D,V=>{if(h)V.odul.hedef=h;if(k)V.odul.kazandi=k}))};
  if($('#oVer'))$('#oVer').onclick=async()=>{m2('oMsg',await veliKaydet(D,V=>{V.odul.verildi=Date.now()}));veli()};

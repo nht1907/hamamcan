@@ -4,8 +4,9 @@ const DUR=CON.duraklar||[];
 const KG='hamamcan_gorev_v1',KV='hamamcan_veli_v1';
 let GV={};try{GV=JSON.parse(localStorage.getItem(KG)||'{}')||{}}catch(e){}
 const saveG=()=>{GV._t=Date.now();try{localStorage.setItem(KG,JSON.stringify(GV))}catch(e){}};
-const vDef=()=>({t:0,odul:{acik:!!(CON.odul&&CON.odul.acik),hedef:(CON.odul||{}).hedef||'',kazandi:(CON.odul||{}).kazandi||'',verildi:0},kitap:{id:'',ad:'',sayfa:0},onay:{}});
-const vNorm=v=>{const d=vDef();v=v||{};return{t:v.t||0,odul:Object.assign(d.odul,v.odul||{}),kitap:Object.assign(d.kitap,v.kitap||{}),onay:Object.assign({},v.onay||{})}};
+const SV=CON.sevgi||{acik:false,kimden:'Babandan',liste:[]};
+const vDef=()=>({t:0,odul:{acik:!!(CON.odul&&CON.odul.acik),hedef:(CON.odul||{}).hedef||'',kazandi:(CON.odul||{}).kazandi||'',verildi:0},kitap:{id:'',ad:'',sayfa:0},onay:{},mesajlar:[],sevgi:{acik:!!SV.acik,kimden:SV.kimden||'Babandan',liste:(SV.liste||[]).slice()}});
+const vNorm=v=>{const d=vDef();v=v||{};return{t:v.t||0,odul:Object.assign(d.odul,v.odul||{}),kitap:Object.assign(d.kitap,v.kitap||{}),onay:Object.assign({},v.onay||{}),mesajlar:Array.isArray(v.mesajlar)?v.mesajlar.slice(0,10):[],sevgi:Object.assign(d.sevgi,v.sevgi||{})}};
 let VA=vDef();try{VA=vNorm(JSON.parse(localStorage.getItem(KV)||'null'))}catch(e){}
 const saveV=()=>{try{localStorage.setItem(KV,JSON.stringify(VA))}catch(e){}};
 const gKey=d=>d.tur==='kitap'?'kitap-'+(VA.kitap.id||'yok'):d.id;
@@ -21,6 +22,13 @@ function odulBanner(){const o=VA.odul;if(!o.acik)return '';const kz=GV._odul&&GV
 function giftSvg(){return '<svg viewBox="0 0 64 64" class="gift" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="5" fill="#ff6b6b"/><rect x="4" y="18" width="56" height="12" rx="4" fill="#ff8f8f"/><rect x="28" y="18" width="8" height="40" fill="#ffc83d"/><path d="M32 18 C22 4 10 10 18 18 M32 18 C42 4 54 10 46 18" stroke="#ffc83d" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'}
 function odulEkrani(sonra){if(!VA.odul.acik)return sonra();snd('win');
  dialog(`<div style="text-align:center">${giftSvg().replace('class="gift"','class="gift big"')}<h2>Aile ödülü!</h2><div class="chr" style="width:110px;margin:0 auto">${hc('wow')}</div><p style="font-size:20px">${esc(tpl(VA.odul.kazandi))}</p><p class="note">${tarih(GV._odul.kazandi)}</p><div class="homebtns"><button class="btn" id="oOk">Harika!</button></div></div>`,()=>{$('#oOk').onclick=()=>{closeDlg();sonra()}})}
+
+/* babandan mesajlar */
+const sonMesaj=()=>VA.mesajlar[0]||null;
+function sevgiSoz(){const s=VA.sevgi;if(!s.acik||!s.liste.length)return '';return `<b>${esc(s.kimden||'Babandan')}:</b> “${esc(pick(s.liste))}”`}
+function mesajKontrol(){const m=sonMesaj();if(!m||(GV._okunan||0)>=m.t||!$('#home').classList.contains('on')||$('#dlg').classList.contains('on'))return;snd('win');
+ dialog(`<div style="display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:center"><div class="chr">${hc('wow')}</div><div><h2>${esc(VA.sevgi.kimden||'Babandan')} bir mesaj var!</h2><p class="note">${tarih(m.t)}</p></div></div><div class="mesaj">${esc(m.metin)}</div><div class="homebtns"><button class="btn" id="mOk">Teşekkürler!</button></div>`,()=>{$('#mOk').onclick=()=>{GV._okunan=m.t;saveG();closeDlg();home();bulutGonder()}})}
+function mesajSerit(){const m=sonMesaj();if(!m||Date.now()-m.t>7*864e5)return '';return `<button class="msj" id="hMsj"><b>${esc(VA.sevgi.kimden||'Babandan')}:</b> ${esc(m.metin.length>90?m.metin.slice(0,90)+'…':m.metin)}</button>`}
 
 /* haritadaki durak kartı */
 function durakKart(d){const id=gKey(d),du=gDurum(id),op=dOpen(d),lab={okuma:'Okuma durağı',arastirma:'Araştırma görevi',kitap:'Kitap görevi'}[d.tur];

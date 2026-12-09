@@ -20,14 +20,27 @@ Uygulama olarak kurulabilmesi için oyunun bir **https** adresinde durması gere
 
 (Claude'a GitHub erişimi verirsen bu adımları o yapar.)
 
-## 2. Demir'in tablet ya da telefonuna kurmak
+## 2. Cihazlara kurmak
 
-- **Android (Chrome):** Adresi aç. Ana sayfada **"Uygulamayı yükle"** düğmesi çıkar, ona dokun. Çıkmazsa Chrome menüsü (⋮) > **Ana ekrana ekle**.
-- **iPad / iPhone (Safari):** Adresi **Safari** ile aç. Alttaki **Paylaş** düğmesi > **Ana Ekrana Ekle** > Ekle.
+Adres: **https://nht1907.github.io/hamamcan/**
 
-Sonra oyunu her zaman ana ekrandaki Hamamcan simgesinden aç. İlk açılıştan sonra internetsiz de çalışır.
+**Android telefon (Chrome):** Adresi Chrome'da aç. Ana sayfada **"Uygulamayı yükle"** düğmesi çıkar, ona dokun. Çıkmazsa ⋮ menüsü > **Uygulamayı yükle** ya da **Ana ekrana ekle**. Tam ekran açılır, internetsiz çalışır.
 
-> iPhone/iPad notu: Safari'de oynanan ile ana ekrandaki uygulamanın kayıtları ayrı tutulur. Bu yüzden Demir hep ana ekrandaki simgeden oynasın.
+**iPhone / iPad:** Adresi mutlaka **Safari**'de aç (Chrome'da olmaz). Paylaş düğmesi (kare ve ok) > **Ana Ekrana Ekle** > Ekle. Sonra hep ana ekrandaki simgeden aç; Safari'de oynananla kayıtlar ayrı tutulur.
+
+**Huawei tablet:** Önce sürümü öğren: Ayarlar > Tablet hakkında.
+- **HarmonyOS 2, 3, 4 ya da EMUI** (Android tabanlı): Adresi **Huawei Tarayıcı**'da (Petal) aç. Menü (⋮ ya da ≡) > **Ana ekrana ekle** / **Masaüstüne ekle**. Simge oluşur. Bazı modellerde tam ekran yerine tarayıcı çubuğuyla açılabilir; oyun ve kayıtlar yine çalışır, bir kez açıldıktan sonra internetsiz de açılır.
+- **HarmonyOS NEXT / HarmonyOS 5** (Android uygulaması çalıştırmayan yeni sürüm): "Uygulama olarak yükleme" desteklenmiyor ([kaynak](https://intercom.help/progressier/en/articles/10036387-is-pwa-installation-available-on-devices-that-run-harmonyos)). Oyunu tarayıcıda açıp yer imi ya da masaüstü kısayolu olarak kullanın; oyun, panel ve bulut eşitleme tarayıcıda da çalışır.
+- Tablette hep **aynı tarayıcıyı ve aynı simgeyi** kullanın. Her tarayıcı kendi kayıtlarını ayrı tutar.
+
+## Bildirimler hakkında
+
+Telefon bildirimi (web push) bilerek eklenmedi:
+- Huawei tabletlerde Google servisleri olmadığı için web push büyük ihtimalle hiç çalışmaz.
+- iPhone'da yalnızca ana ekrana eklenmiş uygulamada, izin verilirse çalışır.
+- Bildirim göndermek için ayrıca bir sunucu, anahtarlar ve ek kurulum gerekir.
+
+Bunun yerine **"Demir'e mesaj gönder"** var: Ebeveyn Paneli'nden yazdığın mesajı Demir uygulamayı açınca Hamamcan gösterir; okuduğunda panelde "Okundu ✓" yazar. Oyun içinde de ara sıra "Babandan: ..." sevgi mesajları çıkar (panelden düzenlenir veya kapatılır).
 
 ## 3. Bulut eşitleme (kayıtları kendi telefonundan görmek)
 
